@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdul Ahad Khan — Urban Planner & GIS Enthusiast</title>
+  <meta name="description" content="Portfolio of Abdul Ahad Khan — Urban & Regional Planning student at CUET, Bangladesh. GIS, spatial analysis, remote sensing, and data-driven planning." />
+  <meta name="keywords" content="Abdul Ahad Khan, Urban Planning, GIS, CUET, Bangladesh, Spatial Analysis, Remote Sensing, Portfolio" />
+  <meta name="author" content="Abdul Ahad Khan" />
+  <meta property="og:title" content="Abdul Ahad Khan — Urban Planner & GIS Enthusiast" />
+  <meta property="og:description" content="Passionate about shaping better cities through planning, GIS, and data-driven spatial analysis." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+  <!-- ============================================= -->
+  <!-- HAMBURGER MENU (Mobile)                       -->
+  <!-- ============================================= -->
+  <button class="hamburger" id="hamburger" aria-label="Toggle sidebar menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ============================================= -->
+  <!-- LEFT SIDEBAR                                  -->
+  <!-- ============================================= -->
+  <aside class="sidebar" id="sidebar">
+    <!-- Profile Image -->
+    <a href="#home" class="profile-link" data-scroll="home">
+      <div class="profile-image-wrapper">
+        <img src="assets/images/profile.png?v=2" alt="Abdul Ahad Khan" class="profile-image" />
+      </div>
+    </a>
+
+    <!-- Name -->
+    <a href="#home" class="name-link" data-scroll="home"><h1 class="sidebar-name">Abdul Ahad Khan</h1></a>
+    <p class="sidebar-subtitle">Urban &amp; Regional Planning Student<br/>GIS Enthusiast &nbsp;|&nbsp; Researcher</p>
+
+    <!-- Category Buttons -->
+    <div class="category-buttons">
+      <button class="category-btn active" data-category="academic" id="btn-academic">
+        <span>📚</span> Academic
+      </button>
+      <button class="category-btn" data-category="professional" id="btn-professional">
+        <span>💼</span> Professional
+      </button>
+      <button class="category-btn" data-category="hobby" id="btn-hobby">
+        <span>🎨</span> Hobby
+      </button>
+    </div>
+
+    <!-- Category Content Lists -->
+    <div class="category-content">
+      <ul class="category-list active" id="list-academic">
+        <li data-scroll="portfolio" data-filter="academic">Research Projects</li>
+        <li data-scroll="project-thesis">Thesis</li>
+        <li data-scroll="project-gis-analysis">GIS Analysis</li>
+        <li data-scroll="about">Coursework</li>
+        <li data-scroll="about">Academic Achievements</li>
+      </ul>
+      <ul class="category-list" id="list-professional">
+        <li data-scroll="portfolio" data-filter="professional">Internships</li>
+        <li data-scroll="project-remote-sensing">Professional Work</li>
+        <li data-scroll="project-resilience">Planning Projects</li>
+        <li data-scroll="about">Technical Skills</li>
+      </ul>
+      <ul class="category-list" id="list-hobby">
+        <li data-scroll="portfolio" data-filter="hobby">Personal Interests</li>
+        <li data-scroll="projects">Learning Projects</li>
+        <li data-scroll="project-photography">Photography</li>
+        <li data-scroll="project-tech">Tech Exploration</li>
+      </ul>
+    </div>
+
+    <!-- Social Icons -->
+    <div class="social-icons">
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram" id="social-instagram">
+        <i data-lucide="instagram" width="18" height="18"></i>
+      </a>
+      <a href="https://facebook.com" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook" id="social-facebook">
+        <i data-lucide="facebook" width="18" height="18"></i>
+      </a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn" id="social-linkedin">
+        <i data-lucide="linkedin" width="18" height="18"></i>
+      </a>
+      <a href="https://github.com" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub" id="social-github">
+        <i data-lucide="github" width="18" height="18"></i>
+      </a>
+      <a href="mailto:abdulahad.khan@example.com" class="social-icon" aria-label="Email" id="social-email">
+        <i data-lucide="mail" width="18" height="18"></i>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ============================================= -->
+  <!-- TOP FLOATING NAVBAR                           -->
+  <!-- ============================================= -->
+  <nav class="floating-navbar" id="floatingNavbar">
+    <ul class="nav-links">
+      <li><a href="#home" class="nav-link active" data-section="home" id="nav-home">Home</a></li>
+      <li><a href="#about" class="nav-link" data-section="about" id="nav-about">About</a></li>
+      <li><a href="#spatial-gallery" class="nav-link" data-section="spatial-gallery" id="nav-spatial-gallery">Gallery</a></li>
+      <li><a href="#portfolio" class="nav-link" data-section="portfolio" id="nav-portfolio">Portfolio</a></li>
+      <li><a href="#projects" class="nav-link" data-section="projects" id="nav-projects">Projects</a></li>
+      <li><a href="#contact" class="nav-link" data-section="contact" id="nav-contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================= -->
+  <!-- RIGHT CONTENT AREA                            -->
+  <!-- ============================================= -->
+  <main class="content-area" id="contentArea">
+
+    <!-- ============================================= -->
+    <!-- SCROLL TRACKER (CURVED SVG)                   -->
+    <!-- ============================================= -->
+    <svg class="scroll-svg" id="scrollSvg">
+      <defs>
+        <linearGradient id="orangeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="15%" stop-color="#ff9d00" />
+          <stop offset="50%" stop-color="#ff5213" />
+          <stop offset="100%" stop-color="#e8430a" />
+        </linearGradient>
+      </defs>
+      <path class="scroll-path-bg" id="scrollPathBg"></path>
+      <path class="scroll-path-glow-outer" id="scrollPathGlowOuter"></path>
+      <path class="scroll-path-glow-mid" id="scrollPathGlowMid"></path>
+      <path class="scroll-path" id="scrollPath"></path>
+    </svg>
+    <canvas id="scrollSmokeCanvas" class="scroll-smoke-canvas"></canvas>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="section" id="home">
+      <!-- WebGL Liquid Metal Shader Background -->
+      <div id="shaderCanvas" class="shader-canvas"></div>
+
+      <div class="hero-container">
+        <!-- Badge -->
+        <div class="hero-badge-wrapper reveal">
+          <span class="hero-badge">✨ Urban Planner &amp; GIS Specialist</span>
+        </div>
+        
+        <!-- Main Titles -->
+        <div class="hero-text-block">
+          <h1 class="hero-title reveal reveal-delay-1">
+            Fluid Spatial Intelligence
+          </h1>
+          <p class="hero-subtitle reveal reveal-delay-2">
+            Experience the future of urban systems with spatial analytics, interactive remote sensing dashboards, and data-driven mapping models built for sustainable city infrastructure.
+          </p>
+        </div>
+
+        <!-- Call to Actions -->
+        <div class="hero-actions reveal reveal-delay-3">
+          <a href="#portfolio" class="hero-cta-primary">
+            <span>Explore Portfolio</span>
+          </a>
+          <a href="#contact" class="hero-cta-secondary">
+            <span>Contact Me</span>
+          </a>
+        </div>
+
+        <!-- Features Card -->
+        <div class="hero-features-wrapper reveal reveal-delay-4">
+          <div class="hero-features-card">
+            <div class="hero-feature-item">
+              <span class="hero-feature-dot"></span>
+              <p>GIS &amp; Spatial Analysis</p>
+            </div>
+            <div class="hero-feature-item">
+              <span class="hero-feature-dot"></span>
+              <p>Remote Sensing &amp; GEE</p>
+            </div>
+            <div class="hero-feature-item">
+              <span class="hero-feature-dot"></span>
+              <p>Sustainable Development</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section class="section" id="about">
+      <span class="section-label reveal">About Me</span>
+      <h2 class="section-title reveal reveal-delay-1">Who I Am</h2>
+      <div class="section-divider reveal reveal-delay-2"></div>
+
+      <div class="about-content">
+        <div class="about-text reveal reveal-delay-2">
+          <p>
+            I am currently studying Urban and Regional Planning at Chittagong University of Engineering &amp; Technology (CUET), Bangladesh. My academic and personal interests revolve around GIS, remote sensing, spatial analysis, urban systems, and sustainable development.
+          </p>
+          <p>
+            I enjoy using technology and data to understand real-world planning problems and generate meaningful solutions. My goal is to contribute to creating livable, resilient, and equitable cities through evidence-based urban planning.
+          </p>
+        </div>
+
+        <div class="about-info reveal reveal-delay-3">
+          <div class="about-info-grid">
+            <div class="info-item">
+              <div class="info-label">Full Name</div>
+              <div class="info-value">Abdul Ahad Khan</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Age</div>
+              <div class="info-value">23 Years</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">University</div>
+              <div class="info-value">CUET, Bangladesh</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Department</div>
+              <div class="info-value">Urban &amp; Regional Planning</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Date of Birth</div>
+              <div class="info-value">January 30, 2003</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Country</div>
+              <div class="info-value">Bangladesh 🇧🇩</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="skills-section reveal reveal-delay-3">
+        <h3>Skills &amp; Tools</h3>
+        <div class="skills-grid stagger-children">
+          <span class="skill-tag">GIS</span>
+          <span class="skill-tag">ArcGIS</span>
+          <span class="skill-tag">QGIS</span>
+          <span class="skill-tag">Remote Sensing</span>
+          <span class="skill-tag">Spatial Analysis</span>
+          <span class="skill-tag">Urban Planning</span>
+          <span class="skill-tag">Research</span>
+          <span class="skill-tag">Data Analysis</span>
+          <span class="skill-tag">AutoCAD</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Adobe Illustrator</span>
+          <span class="skill-tag">Google Earth Engine</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SPATIAL GALLERY ==================== -->
+    <section class="section" id="spatial-gallery">
+      <span class="section-label reveal">Spatial Gallery</span>
+      <h2 class="section-title reveal reveal-delay-1">Visualizing Geography</h2>
+      <div class="section-divider reveal reveal-delay-2"></div>
+
+      <div class="gallery-carousel-container reveal reveal-delay-3">
+        <!-- Fan Layout wrapper -->
+        <div class="fan-layout" id="galleryCardDeck">
+          <!-- JS will populate cards here with class "fan-card" -->
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="gallery-pagination-controls" id="galleryPagination">
+          <button class="gallery-arrow-btn prev-btn" id="galleryPrevBtn" aria-label="Previous">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <div class="gallery-pagination-dots" id="galleryDots">
+            <!-- JS will populate dots here -->
+          </div>
+          <button class="gallery-arrow-btn next-btn" id="galleryNextBtn" aria-label="Next">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO ==================== -->
+    <section class="section" id="portfolio">
+      <span class="section-label reveal">Portfolio</span>
+      <h2 class="section-title reveal reveal-delay-1">Featured Work</h2>
+      <div class="section-divider reveal reveal-delay-2"></div>
+
+      <!-- Filter Buttons -->
+      <div class="portfolio-filter reveal reveal-delay-2">
+        <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
+        <button class="filter-btn" data-filter="academic" id="filter-academic">Academic</button>
+        <button class="filter-btn" data-filter="professional" id="filter-professional">Professional</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid" id="projectsGrid">
+
+        <!-- Card 1 — Academic -->
+        <div class="project-card" data-category="academic" id="project-gis-analysis">
+          <div class="project-image">
+            <img src="assets/images/gis-project.png" alt="GIS Land Use Analysis" loading="lazy" />
+            <div class="project-image-overlay"></div>
+            <span class="project-category-badge">Academic</span>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">GIS-Based Land Use Analysis</h3>
+            <p class="project-desc">Comprehensive spatial analysis of urban land use patterns using ArcGIS and QGIS, identifying growth trends and development potential.</p>
+            <div class="project-tags">
+              <span class="project-tag">GIS</span>
+              <span class="project-tag">ArcGIS</span>
+              <span class="project-tag">Spatial Analysis</span>
+            </div>
+            <a href="#" class="project-link">
+              Learn More
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2 — Academic -->
+        <div class="project-card" data-category="academic" id="project-urban-planning">
+          <div class="project-image">
+            <img src="assets/images/urban-planning.png" alt="Urban Master Plan" loading="lazy" />
+            <div class="project-image-overlay"></div>
+            <span class="project-category-badge">Academic</span>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">Sustainable Urban Master Plan</h3>
+            <p class="project-desc">Developed a comprehensive master plan for sustainable urban development incorporating mixed-use zoning, green corridors, and transit-oriented design.</p>
+            <div class="project-tags">
+              <span class="project-tag">Urban Planning</span>
+              <span class="project-tag">AutoCAD</span>
+              <span class="project-tag">Research</span>
+            </div>
+            <a href="#" class="project-link">
+              Learn More
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3 — Professional -->
+        <div class="project-card" data-category="professional" id="project-remote-sensing">
+          <div class="project-image">
+            <img src="assets/images/remote-sensing.png" alt="Remote Sensing Analysis" loading="lazy" />
+            <div class="project-image-overlay"></div>
+            <span class="project-category-badge">Professional</span>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">Remote Sensing Change Detection</h3>
+            <p class="project-desc">Multi-temporal satellite imagery analysis for urban sprawl detection, NDVI computation, and land cover classification using remote sensing techniques.</p>
+            <div class="project-tags">
+              <span class="project-tag">Remote Sensing</span>
+              <span class="project-tag">QGIS</span>
+              <span class="project-tag">Python</span>
+            </div>
+            <a href="#" class="project-link">
+              Learn More
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 4 — Academic -->
+        <div class="project-card" data-category="academic" id="project-thesis">
+          <div class="project-image">
+            <img src="assets/images/research-thesis.png" alt="Research Thesis" loading="lazy" />
+            <div class="project-image-overlay"></div>
+            <span class="project-category-badge">Academic</span>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">Urban Growth &amp; Sustainability Thesis</h3>
+            <p class="project-desc">Research thesis exploring the relationship between rapid urbanization and environmental sustainability in Bangladeshi cities using data-driven methods.</p>
+            <div class="project-tags">
+              <span class="project-tag">Research</span>
+              <span class="project-tag">Data Analysis</span>
+              <span class="project-tag">Thesis</span>
+            </div>
+            <a href="#" class="project-link">
+              Learn More
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section class="section" id="projects">
+      <span class="section-label reveal">Projects</span>
+      <h2 class="section-title reveal reveal-delay-1">What I'm Working On</h2>
+      <div class="section-divider reveal reveal-delay-2"></div>
+
+      <div class="projects-grid" id="activeProjectsGrid">
+
+        <div class="project-card" data-category="academic" id="project-gee">
+          <div class="project-image">
+            <img src="assets/images/remote-sensing.png" alt="Google Earth Engine Study" loading="lazy" />
+            <div class="project-image-overlay"></div>
+            <span class="project-category-badge">Ongoing</span>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">Google Earth Engine Analysis</h3>
+            <p class="project-desc">Leveraging GEE for large-scale geospatial data analysis, vegetation monitoring, and climate pattern studies across South Asia.</p>
+            <div class="project-tags">
+              <span class="project-tag">GEE</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Remote Sensing</span>
+            </div>
+            <a href="#" class="project-link">
+              Learn More
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card" data-category="professional" id="project-resilience">
+          <div class="project-image">
+            <img src="assets/images/urban-planning.png" alt="Urban Resilience Study" loading="lazy" />
+            <div class="project-image-overlay"></div>
+            <span class="project-category-badge">Ongoing</span>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">Urban Resilience Mapping</h3>
+            <p class="project-desc">Developing spatial resilience indicators and vulnerability assessments for flood-prone urban areas in coastal Bangladesh.</p>
+            <div class="project-tags">
+              <span class="project-tag">GIS</span>
+              <span class="project-tag">Resilience</span>
+              <span class="project-tag">Research</span>
+            </div>
+            <a href="#" class="project-link">
+              Learn More
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== HOBBIES ==================== -->
+    <section class="section" id="hobbies">
+      <span class="section-label reveal">Beyond Work</span>
+      <h2 class="section-title reveal reveal-delay-1">Hobbies &amp; Interests</h2>
+      <div class="section-divider reveal reveal-delay-2"></div>
+
+      <div class="projects-grid" id="hobbiesGrid">
+
+        <!-- Card 5 — Hobby -->
+        <div class="project-card" data-category="hobby" id="project-photography">
+          <div class="project-image">
+            <img src="assets/images/photography.png" alt="Urban Photography" loading="lazy" />
+            <div class="project-image-overlay"></div>
+            <span class="project-category-badge">Hobby</span>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">Urban Photography Collection</h3>
+            <p class="project-desc">Capturing the essence of urban life in Bangladesh — architecture, streets, people, and the interplay of light and shadow in the built environment.</p>
+            <div class="project-tags">
+              <span class="project-tag">Photography</span>
+              <span class="project-tag">Urban Life</span>
+              <span class="project-tag">Creative</span>
+            </div>
+            <a href="#" class="project-link">
+              Learn More
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 6 — Hobby -->
+        <div class="project-card" data-category="hobby" id="project-tech">
+          <div class="project-image">
+            <img src="assets/images/tech-exploration.png" alt="Tech Exploration" loading="lazy" />
+            <div class="project-image-overlay"></div>
+            <span class="project-category-badge">Hobby</span>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">Tech &amp; Innovation Exploration</h3>
+            <p class="project-desc">Exploring cutting-edge technologies including drone mapping, IoT for smart cities, and computational tools that intersect with urban planning.</p>
+            <div class="project-tags">
+              <span class="project-tag">Technology</span>
+              <span class="project-tag">Innovation</span>
+              <span class="project-tag">Smart Cities</span>
+            </div>
+            <a href="#" class="project-link">
+              Learn More
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section class="section" id="contact">
+      <span class="section-label reveal">Get In Touch</span>
+      <h2 class="section-title reveal reveal-delay-1">Contact Me</h2>
+      <div class="section-divider reveal reveal-delay-2"></div>
+
+      <div class="contact-content">
+        <!-- Contact Info -->
+        <div class="reveal reveal-delay-2">
+          <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; font-size: 0.95rem;">
+            I'm always open to new opportunities, collaborations, and conversations about urban planning, GIS, and research. Feel free to reach out!
+          </p>
+
+          <div class="contact-info-list">
+            <a href="mailto:abdulahad.khan@example.com" class="contact-info-item" id="contact-email">
+              <div class="contact-icon-box">
+                <i data-lucide="mail" width="20" height="20"></i>
+              </div>
+              <div>
+                <div class="contact-info-label">Email</div>
+                <div class="contact-info-value">abdulahad.khan@example.com</div>
+              </div>
+            </a>
+            <a href="https://linkedin.com/in/abdulahadkhan" target="_blank" rel="noopener" class="contact-info-item" id="contact-linkedin">
+              <div class="contact-icon-box">
+                <i data-lucide="linkedin" width="20" height="20"></i>
+              </div>
+              <div>
+                <div class="contact-info-label">LinkedIn</div>
+                <div class="contact-info-value">linkedin.com/in/abdulahadkhan</div>
+              </div>
+            </a>
+            <a href="https://maps.google.com/?q=Bangladesh" target="_blank" rel="noopener" class="contact-info-item" id="contact-location">
+              <div class="contact-icon-box">
+                <i data-lucide="map-pin" width="20" height="20"></i>
+              </div>
+              <div>
+                <div class="contact-info-label">Location</div>
+                <div class="contact-info-value">Bangladesh 🇧🇩</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-wrapper reveal reveal-delay-3">
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <input type="text" id="contactName" name="name" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Your Email</label>
+              <input type="email" id="contactEmail" name="email" placeholder="Enter your email" required />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" placeholder="Write your message..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit" id="contactSubmit">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <p>&copy; 2025 Abdul Ahad Khan. Designed with <span>♥</span> — All rights reserved.</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

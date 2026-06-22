@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Abdul Ahad Khan Portfolio</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+  <!-- ============ LOGIN OVERLAY ============ -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-card">
+      <div class="login-icon">🔐</div>
+      <h2>Admin Dashboard</h2>
+      <p>Enter your password to continue</p>
+      <form id="loginForm">
+        <input type="password" id="loginPassword" class="dash-input" placeholder="Enter password" autofocus />
+        <button type="submit" class="dash-btn-primary" style="width:100%;margin-top:0.75rem;">Unlock Dashboard</button>
+      </form>
+      <p class="login-hint">Default: <code>admin123</code></p>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="dashboard-sidebar" id="dashSidebar">
+    <div class="dash-sidebar-header">
+      <span class="dash-logo">🎛️</span>
+      <h3>Portfolio CMS</h3>
+    </div>
+    <nav class="dash-nav">
+      <a href="#" class="dash-nav-link active" data-panel="hero"><i data-lucide="home" width="18" height="18"></i> Hero Section</a>
+      <a href="#" class="dash-nav-link" data-panel="about"><i data-lucide="user" width="18" height="18"></i> About Section</a>
+      <a href="#" class="dash-nav-link" data-panel="sidebar-edit"><i data-lucide="layout" width="18" height="18"></i> Sidebar</a>
+      <a href="#" class="dash-nav-link" data-panel="portfolio"><i data-lucide="briefcase" width="18" height="18"></i> Portfolio Cards</a>
+      <a href="#" class="dash-nav-link" data-panel="projects"><i data-lucide="folder" width="18" height="18"></i> Projects</a>
+      <a href="#" class="dash-nav-link" data-panel="contact"><i data-lucide="mail" width="18" height="18"></i> Contact</a>
+      <a href="#" class="dash-nav-link" data-panel="typography"><i data-lucide="type" width="18" height="18"></i> Typography</a>
+      <a href="#" class="dash-nav-link" data-panel="images"><i data-lucide="image" width="18" height="18"></i> Images</a>
+      <a href="#" class="dash-nav-link" data-panel="social"><i data-lucide="share-2" width="18" height="18"></i> Social Links</a>
+      <a href="#" class="dash-nav-link" data-panel="colors"><i data-lucide="palette" width="18" height="18"></i> Colors</a>
+    </nav>
+    <div class="dash-sidebar-footer">
+      <a href="index.html" target="_blank" class="dash-btn-secondary" style="width:100%;text-align:center;">
+        <i data-lucide="external-link" width="14" height="14"></i> View Live Site
+      </a>
+    </div>
+  </aside>
+
+  <!-- ============ MOBILE HAMBURGER ============ -->
+  <button class="dash-hamburger" id="dashHamburger">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="dashboard-main" id="dashMain">
+
+    <!-- TOPBAR -->
+    <div class="dashboard-topbar">
+      <h1 id="panelTitle">Hero Section</h1>
+      <div class="topbar-actions">
+        <button class="dash-btn-danger" id="btnResetAll" title="Reset all changes">
+          <i data-lucide="rotate-ccw" width="14" height="14"></i> Reset All
+        </button>
+        <button class="dash-btn-primary" id="btnSaveAll">
+          <i data-lucide="save" width="14" height="14"></i> Save Changes
+        </button>
+      </div>
+    </div>
+
+    <!-- ======== HERO PANEL ======== -->
+    <div class="dash-panel active" id="panel-hero">
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>Hero Content</h3></div>
+        <div class="dash-card-body">
+          <div class="form-row">
+            <label>Welcome Label</label>
+            <input type="text" class="dash-input" id="edit-hero-label" data-target=".hero-label" placeholder="Welcome to my portfolio" />
+          </div>
+          <div class="form-row">
+            <label>Greeting Line</label>
+            <input type="text" class="dash-input" id="edit-hero-greeting" placeholder="Hello, I'm" />
+          </div>
+          <div class="form-row">
+            <label>Name (Highlighted)</label>
+            <input type="text" class="dash-input" id="edit-hero-name" placeholder="Abdul Ahad Khan" />
+          </div>
+          <div class="form-row">
+            <label>Subtitle</label>
+            <input type="text" class="dash-input" id="edit-hero-subtitle" placeholder="Urban & Regional Planning Student | GIS Enthusiast" />
+          </div>
+          <div class="form-row">
+            <label>Description</label>
+            <textarea class="dash-textarea" id="edit-hero-desc" rows="3" placeholder="Your hero description..."></textarea>
+          </div>
+          <div class="form-row">
+            <label>CTA Button Text</label>
+            <input type="text" class="dash-input" id="edit-hero-cta" placeholder="Explore My Portfolio" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== ABOUT PANEL ======== -->
+    <div class="dash-panel" id="panel-about">
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>About — Text</h3></div>
+        <div class="dash-card-body">
+          <div class="form-row">
+            <label>Section Label</label>
+            <input type="text" class="dash-input" id="edit-about-label" placeholder="About Me" />
+          </div>
+          <div class="form-row">
+            <label>Section Title</label>
+            <input type="text" class="dash-input" id="edit-about-title" placeholder="Who I Am" />
+          </div>
+          <div class="form-row">
+            <label>Paragraph 1</label>
+            <textarea class="dash-textarea" id="edit-about-p1" rows="4" placeholder="First paragraph..."></textarea>
+          </div>
+          <div class="form-row">
+            <label>Paragraph 2</label>
+            <textarea class="dash-textarea" id="edit-about-p2" rows="4" placeholder="Second paragraph..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>About — Info Cards</h3></div>
+        <div class="dash-card-body">
+          <div class="form-row-grid">
+            <div class="form-row"><label>Full Name</label><input type="text" class="dash-input" id="edit-info-name" /></div>
+            <div class="form-row"><label>Age</label><input type="text" class="dash-input" id="edit-info-age" /></div>
+            <div class="form-row"><label>University</label><input type="text" class="dash-input" id="edit-info-uni" /></div>
+            <div class="form-row"><label>Department</label><input type="text" class="dash-input" id="edit-info-dept" /></div>
+            <div class="form-row"><label>Date of Birth</label><input type="text" class="dash-input" id="edit-info-dob" /></div>
+            <div class="form-row"><label>Country</label><input type="text" class="dash-input" id="edit-info-country" /></div>
+          </div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>Skills &amp; Tools</h3></div>
+        <div class="dash-card-body">
+          <div class="form-row">
+            <label>Skills (comma separated)</label>
+            <textarea class="dash-textarea" id="edit-skills" rows="2" placeholder="GIS, ArcGIS, QGIS, Remote Sensing..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== SIDEBAR PANEL ======== -->
+    <div class="dash-panel" id="panel-sidebar-edit">
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>Sidebar Content</h3></div>
+        <div class="dash-card-body">
+          <div class="form-row">
+            <label>Display Name</label>
+            <input type="text" class="dash-input" id="edit-sidebar-name" placeholder="Abdul Ahad Khan" />
+          </div>
+          <div class="form-row">
+            <label>Subtitle (Line 1)</label>
+            <input type="text" class="dash-input" id="edit-sidebar-subtitle1" placeholder="Urban & Regional Planning Student" />
+          </div>
+          <div class="form-row">
+            <label>Subtitle (Line 2)</label>
+            <input type="text" class="dash-input" id="edit-sidebar-subtitle2" placeholder="GIS Enthusiast | Researcher" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== PORTFOLIO PANEL ======== -->
+    <div class="dash-panel" id="panel-portfolio">
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3>Portfolio Cards</h3>
+          <span class="dash-badge">6 Cards</span>
+        </div>
+        <div class="dash-card-body" id="portfolioCardsEditor">
+          <!-- Dynamically generated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== PROJECTS PANEL ======== -->
+    <div class="dash-panel" id="panel-projects">
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3>Ongoing Projects</h3>
+          <span class="dash-badge">2 Projects</span>
+        </div>
+        <div class="dash-card-body" id="projectsCardsEditor">
+          <!-- Dynamically generated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CONTACT PANEL ======== -->
+    <div class="dash-panel" id="panel-contact">
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>Contact Information</h3></div>
+        <div class="dash-card-body">
+          <div class="form-row">
+            <label>Contact Intro Text</label>
+            <textarea class="dash-textarea" id="edit-contact-intro" rows="2"></textarea>
+          </div>
+          <div class="form-row">
+            <label>Email Address</label>
+            <input type="email" class="dash-input" id="edit-contact-email" />
+          </div>
+          <div class="form-row">
+            <label>LinkedIn URL</label>
+            <input type="url" class="dash-input" id="edit-contact-linkedin" />
+          </div>
+          <div class="form-row">
+            <label>LinkedIn Display Text</label>
+            <input type="text" class="dash-input" id="edit-contact-linkedin-text" />
+          </div>
+          <div class="form-row">
+            <label>Location</label>
+            <input type="text" class="dash-input" id="edit-contact-location" />
+          </div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>Footer</h3></div>
+        <div class="dash-card-body">
+          <div class="form-row">
+            <label>Footer Text</label>
+            <input type="text" class="dash-input" id="edit-footer" placeholder="© 2025 Abdul Ahad Khan..." />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== TYPOGRAPHY PANEL ======== -->
+    <div class="dash-panel" id="panel-typography">
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>Heading Typography</h3></div>
+        <div class="dash-card-body">
+          <div class="form-row">
+            <label>Heading Font Family</label>
+            <select class="dash-select" id="edit-font-heading">
+              <option value="'Sora', sans-serif">Sora (Default)</option>
+              <option value="'Outfit', sans-serif">Outfit</option>
+              <option value="'Inter', sans-serif">Inter</option>
+              <option value="'Poppins', sans-serif">Poppins</option>
+              <option value="'Montserrat', sans-serif">Montserrat</option>
+              <option value="'Playfair Display', serif">Playfair Display</option>
+              <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+              <option value="'DM Sans', sans-serif">DM Sans</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Hero Title Size (rem)</label>
+            <input type="range" class="dash-range" id="edit-hero-font-size" min="2" max="7" step="0.1" value="4.5" />
+            <span class="range-value" id="val-hero-font-size">4.5rem</span>
+          </div>
+          <div class="form-row">
+            <label>Hero Title Weight</label>
+            <select class="dash-select" id="edit-hero-font-weight">
+              <option value="600">600 — Semi Bold</option>
+              <option value="700">700 — Bold</option>
+              <option value="800" selected>800 — Extra Bold</option>
+              <option value="900">900 — Black</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Section Title Size (rem)</label>
+            <input type="range" class="dash-range" id="edit-section-font-size" min="1.5" max="5" step="0.1" value="3" />
+            <span class="range-value" id="val-section-font-size">3rem</span>
+          </div>
+          <div class="typography-preview" id="typographyPreview">
+            <span class="typo-label">Preview</span>
+            <h2 id="typo-preview-heading" style="margin:0">Hello, I'm Abdul Ahad Khan</h2>
+          </div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>Body Typography</h3></div>
+        <div class="dash-card-body">
+          <div class="form-row">
+            <label>Body Font Family</label>
+            <select class="dash-select" id="edit-font-body">
+              <option value="'Inter', sans-serif" selected>Inter (Default)</option>
+              <option value="'Sora', sans-serif">Sora</option>
+              <option value="'DM Sans', sans-serif">DM Sans</option>
+              <option value="'Nunito', sans-serif">Nunito</option>
+              <option value="'Lato', sans-serif">Lato</option>
+              <option value="'Open Sans', sans-serif">Open Sans</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Base Font Size (px)</label>
+            <input type="range" class="dash-range" id="edit-body-font-size" min="14" max="20" step="1" value="16" />
+            <span class="range-value" id="val-body-font-size">16px</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== IMAGES PANEL ======== -->
+    <div class="dash-panel" id="panel-images">
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>Profile Image</h3></div>
+        <div class="dash-card-body">
+          <div class="image-upload-row">
+            <div class="image-preview" id="preview-profile"><img src="assets/images/profile.png?v=2" alt="Profile" /></div>
+            <div class="image-upload-zone" data-target="profile">
+              <i data-lucide="upload-cloud" width="32" height="32"></i>
+              <p>Click or drag to upload</p>
+              <input type="file" accept="image/*" class="image-file-input" data-key="profile" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>Project Images</h3></div>
+        <div class="dash-card-body">
+          <div class="image-grid" id="imageGrid">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== SOCIAL PANEL ======== -->
+    <div class="dash-panel" id="panel-social">
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>Social Media Links</h3></div>
+        <div class="dash-card-body">
+          <div class="form-row">
+            <label>Instagram URL</label>
+            <input type="url" class="dash-input" id="edit-social-instagram" placeholder="https://instagram.com/yourusername" />
+          </div>
+          <div class="form-row">
+            <label>Facebook URL</label>
+            <input type="url" class="dash-input" id="edit-social-facebook" placeholder="https://facebook.com/yourusername" />
+          </div>
+          <div class="form-row">
+            <label>LinkedIn URL</label>
+            <input type="url" class="dash-input" id="edit-social-linkedin" placeholder="https://linkedin.com/in/yourusername" />
+          </div>
+          <div class="form-row">
+            <label>GitHub URL</label>
+            <input type="url" class="dash-input" id="edit-social-github" placeholder="https://github.com/yourusername" />
+          </div>
+          <div class="form-row">
+            <label>Email Address</label>
+            <input type="email" class="dash-input" id="edit-social-email" placeholder="your@email.com" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== COLORS PANEL ======== -->
+    <div class="dash-panel" id="panel-colors">
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>Accent Colors</h3></div>
+        <div class="dash-card-body">
+          <div class="form-row">
+            <label>Primary Accent</label>
+            <div class="color-picker-wrapper">
+              <input type="color" class="dash-color" id="edit-color-primary" value="#ff5a1f" />
+              <span class="color-hex" id="hex-color-primary">#ff5a1f</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Accent Bright</label>
+            <div class="color-picker-wrapper">
+              <input type="color" class="dash-color" id="edit-color-bright" value="#ff7a3d" />
+              <span class="color-hex" id="hex-color-bright">#ff7a3d</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Accent Deep</label>
+            <div class="color-picker-wrapper">
+              <input type="color" class="dash-color" id="edit-color-deep" value="#e8430a" />
+              <span class="color-hex" id="hex-color-deep">#e8430a</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
