@@ -1,82 +1,34 @@
 /* =============================================
-   PORTFOLIO DASHBOARD — Admin Logic
-   localStorage-powered CMS
+   PORTFOLIO DASHBOARD — Admin Interactivity
    ============================================= */
 
 const STORAGE_KEY = 'portfolio_dashboard_data';
-const PASSWORD_KEY = 'portfolio_dash_auth';
-const DASH_PASSWORD = 'admin123';
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Initialize Lucide icons
   if (window.lucide) lucide.createIcons();
 
-  // =============================================
-  // AUTH
-  // =============================================
-  const loginOverlay = document.getElementById('loginOverlay');
-  const loginForm = document.getElementById('loginForm');
-  const loginPassword = document.getElementById('loginPassword');
-
-  if (sessionStorage.getItem(PASSWORD_KEY) === 'true') {
-    loginOverlay.style.display = 'none';
-  }
-
-  loginForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (loginPassword.value === DASH_PASSWORD) {
-      sessionStorage.setItem(PASSWORD_KEY, 'true');
-      loginOverlay.style.display = 'none';
-      showToast('Welcome to Dashboard!', 'success');
-    } else {
-      loginPassword.style.borderColor = '#ef4444';
-      loginPassword.value = '';
-      loginPassword.placeholder = 'Wrong password!';
-      setTimeout(() => {
-        loginPassword.style.borderColor = '';
-        loginPassword.placeholder = 'Enter password';
-      }, 2000);
-    }
-  });
-
-  // =============================================
-  // SIDEBAR NAV
-  // =============================================
-  const navLinks = document.querySelectorAll('.dash-nav-link');
-  const panels = document.querySelectorAll('.dash-panel');
-  const panelTitle = document.getElementById('panelTitle');
-  const dashSidebar = document.getElementById('dashSidebar');
-  const dashHamburger = document.getElementById('dashHamburger');
-
-  navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      navLinks.forEach(l => l.classList.remove('active'));
-      link.classList.add('active');
-
-      const target = link.getAttribute('data-panel');
-      panels.forEach(p => p.classList.remove('active'));
-      const targetPanel = document.getElementById(`panel-${target}`);
-      if (targetPanel) targetPanel.classList.add('active');
-
-      panelTitle.textContent = link.textContent.trim();
-
-      // Close mobile sidebar
-      dashSidebar.classList.remove('open');
-      dashHamburger.classList.remove('active');
-    });
-  });
-
-  // Mobile hamburger
-  dashHamburger.addEventListener('click', () => {
-    dashSidebar.classList.toggle('open');
-    dashHamburger.classList.toggle('active');
-  });
-
-  // =============================================
-  // TOAST
-  // =============================================
+  // DOM References
   const toast = document.getElementById('toast');
+  const editDrawer = document.getElementById('editDrawer');
+  const btnDrawerClose = document.getElementById('btnDrawerClose');
+  const btnDrawerSave = document.getElementById('btnDrawerSave');
+  const btnDrawerReset = document.getElementById('btnDrawerReset');
+  const btnSyncGithub = document.getElementById('btnSyncGithub');
+  const btnResetData = document.getElementById('btnResetData');
+  
+  const drawerTabs = document.querySelectorAll('.drawer-tab');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  const drawerTitle = document.getElementById('drawerTitle');
+
+  // App State
+  let data = {};
+
+  // =============================================
+  // TOAST NOTIFICATIONS
+  // =============================================
   function showToast(message, type = 'success') {
+    if (!toast) return;
     toast.textContent = message;
     toast.className = `toast show ${type}`;
     setTimeout(() => toast.classList.remove('show'), 3000);
@@ -115,18 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
         subtitle1: 'Urban & Regional Planning Student',
         subtitle2: 'GIS Enthusiast | Researcher'
       },
-      portfolio: [
-        { id: 'project-gis-analysis', title: 'GIS-Based Land Use Analysis', desc: 'Comprehensive spatial analysis of urban land use patterns using ArcGIS and QGIS, identifying growth trends and development potential.', category: 'academic', tags: 'GIS, ArcGIS, Spatial Analysis', image: 'assets/images/gis-project.png' },
-        { id: 'project-urban-planning', title: 'Sustainable Urban Master Plan', desc: 'Developed a comprehensive master plan for sustainable urban development incorporating mixed-use zoning, green corridors, and transit-oriented design.', category: 'academic', tags: 'Urban Planning, AutoCAD, Research', image: 'assets/images/urban-planning.png' },
-        { id: 'project-remote-sensing', title: 'Remote Sensing Change Detection', desc: 'Multi-temporal satellite imagery analysis for urban sprawl detection, NDVI computation, and land cover classification using remote sensing techniques.', category: 'professional', tags: 'Remote Sensing, QGIS, Python', image: 'assets/images/remote-sensing.png' },
-        { id: 'project-thesis', title: 'Urban Growth & Sustainability Thesis', desc: 'Research thesis exploring the relationship between rapid urbanization and environmental sustainability in Bangladeshi cities using data-driven methods.', category: 'academic', tags: 'Research, Data Analysis, Thesis', image: 'assets/images/research-thesis.png' },
-        { id: 'project-photography', title: 'Urban Photography Collection', desc: 'Capturing the essence of urban life in Bangladesh — architecture, streets, people, and the interplay of light and shadow in the built environment.', category: 'hobby', tags: 'Photography, Urban Life, Creative', image: 'assets/images/photography.png' },
-        { id: 'project-tech', title: 'Tech & Innovation Exploration', desc: 'Exploring cutting-edge technologies including drone mapping, IoT for smart cities, and computational tools that intersect with urban planning.', category: 'hobby', tags: 'Technology, Innovation, Smart Cities', image: 'assets/images/tech-exploration.png' }
-      ],
-      projects: [
-        { id: 'project-gee', title: 'Google Earth Engine Analysis', desc: 'Leveraging GEE for large-scale geospatial data analysis, vegetation monitoring, and climate pattern studies across South Asia.', tags: 'GEE, JavaScript, Remote Sensing', image: 'assets/images/remote-sensing.png' },
-        { id: 'project-resilience', title: 'Urban Resilience Mapping', desc: 'Developing spatial resilience indicators and vulnerability assessments for flood-prone urban areas in coastal Bangladesh.', tags: 'GIS, Resilience, Research', image: 'assets/images/urban-planning.png' }
-      ],
       contact: {
         intro: "I'm always open to new opportunities, collaborations, and conversations about urban planning, GIS, and research. Feel free to reach out!",
         email: 'abdulahad.khan@example.com',
@@ -138,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
       social: {
         instagram: 'https://instagram.com',
         facebook: 'https://facebook.com',
-        linkedin: 'https://linkedin.com',
+        linkedin: 'https://linkedin',
         github: 'https://github.com',
         email: 'abdulahad.khan@example.com'
       },
@@ -155,34 +95,69 @@ document.addEventListener('DOMContentLoaded', () => {
         bright: '#ff7a3d',
         deep: '#e8430a'
       },
-      images: {}
+      images: {
+        profile: '',
+        'gis-project': '',
+        'urban-planning': '',
+        'remote-sensing': '',
+        'research-thesis': '',
+        'photography': '',
+        'tech-exploration': ''
+      }
     };
   }
 
   // =============================================
-  // LOAD / SAVE
+  // DATA MANAGEMENT
   // =============================================
-  function loadData() {
+  async function loadData() {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        // Merge with defaults to handle new fields
-        const defaults = getDefaults();
-        return deepMerge(defaults, parsed);
+      // 1. Fetch from server first
+      const res = await fetch('portfolio_data.json');
+      if (res.ok) {
+        const serverData = await res.json();
+        data = deepMerge(getDefaults(), serverData);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        bindDataToInputs();
+        return;
       }
     } catch (e) {
-      console.error('Failed to load dashboard data:', e);
+      console.warn("Unable to fetch portfolio_data.json, falling back to local storage.", e);
     }
-    return getDefaults();
+
+    // 2. Local Storage fallback
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      data = deepMerge(getDefaults(), JSON.parse(stored));
+    } else {
+      data = getDefaults();
+    }
+    bindDataToInputs();
   }
 
-  function saveData(data) {
+  async function saveData(dataObj) {
+    // Save to localStorage
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(dataObj));
+
+    // Send to python backend server to commit/push
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      showToast('Saving to disk and syncing to GitHub...', 'info');
+      const res = await fetch('/api/save', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(dataObj)
+      });
+      if (res.ok) {
+        showToast('Successfully saved and pushed to GitHub!', 'success');
+      } else {
+        const err = await res.json();
+        showToast(`Saved to browser, but push failed: ${err.message}`, 'warning');
+      }
     } catch (e) {
-      console.error('Failed to save:', e);
-      showToast('Save failed! Storage may be full.', 'error');
+      console.warn("Local API server offline. Stored locally to browser only.", e);
+      showToast('Saved locally in browser (Server offline)', 'warning');
     }
   }
 
@@ -198,12 +173,18 @@ document.addEventListener('DOMContentLoaded', () => {
     return output;
   }
 
-  let data = loadData();
+  // =============================================
+  // FORM BINDINGS
+  // =============================================
+  function bindDataToInputs() {
+    if (!data) return;
 
-  // =============================================
-  // POPULATE FORM FIELDS FROM DATA
-  // =============================================
-  function populateFields() {
+    // Helper to set input value
+    const setVal = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.value = value || '';
+    };
+
     // Hero
     setVal('edit-hero-label', data.hero.label);
     setVal('edit-hero-greeting', data.hero.greeting);
@@ -219,14 +200,11 @@ document.addEventListener('DOMContentLoaded', () => {
     setVal('edit-about-p2', data.about.p2);
 
     // Info
-    setVal('edit-info-name', data.info.name);
     setVal('edit-info-age', data.info.age);
     setVal('edit-info-uni', data.info.uni);
     setVal('edit-info-dept', data.info.dept);
     setVal('edit-info-dob', data.info.dob);
     setVal('edit-info-country', data.info.country);
-
-    // Skills
     setVal('edit-skills', data.skills);
 
     // Sidebar
@@ -240,55 +218,46 @@ document.addEventListener('DOMContentLoaded', () => {
     setVal('edit-contact-linkedin', data.contact.linkedin);
     setVal('edit-contact-linkedin-text', data.contact.linkedinText);
     setVal('edit-contact-location', data.contact.location);
-    setVal('edit-footer', data.footer);
 
-    // Social
+    // Socials
     setVal('edit-social-instagram', data.social.instagram);
     setVal('edit-social-facebook', data.social.facebook);
     setVal('edit-social-linkedin', data.social.linkedin);
     setVal('edit-social-github', data.social.github);
     setVal('edit-social-email', data.social.email);
 
+    // Design & Colors
+    setVal('edit-color-primary', data.colors.primary);
+    setVal('edit-color-bright', data.colors.bright);
+    setVal('edit-color-deep', data.colors.deep);
+    
+    // Update color indicator hex codes
+    updateColorLabel('edit-color-primary', 'hex-color-primary');
+    updateColorLabel('edit-color-bright', 'hex-color-bright');
+    updateColorLabel('edit-color-deep', 'hex-color-deep');
+
     // Typography
     setVal('edit-font-heading', data.typography.headingFont);
     setVal('edit-font-body', data.typography.bodyFont);
     setVal('edit-hero-font-size', data.typography.heroSize);
-    setVal('edit-hero-font-weight', data.typography.heroWeight);
-    setVal('edit-section-font-size', data.typography.sectionSize);
-    setVal('edit-body-font-size', data.typography.bodySize);
-    updateRangeDisplay('edit-hero-font-size', 'val-hero-font-size', 'rem');
-    updateRangeDisplay('edit-section-font-size', 'val-section-font-size', 'rem');
-    updateRangeDisplay('edit-body-font-size', 'val-body-font-size', 'px');
-    updateTypographyPreview();
+    
+    const sizeSpan = document.getElementById('val-hero-font-size');
+    if (sizeSpan) sizeSpan.textContent = `${data.typography.heroSize}rem`;
 
-    // Colors
-    setVal('edit-color-primary', data.colors.primary);
-    setVal('edit-color-bright', data.colors.bright);
-    setVal('edit-color-deep', data.colors.deep);
-    document.getElementById('hex-color-primary').textContent = data.colors.primary;
-    document.getElementById('hex-color-bright').textContent = data.colors.bright;
-    document.getElementById('hex-color-deep').textContent = data.colors.deep;
+    // Render profile preview
+    const profImg = document.querySelector('#preview-profile img');
+    if (profImg && data.images.profile) {
+      profImg.src = data.images.profile;
+    }
 
-    // Portfolio cards editor
-    buildPortfolioEditor();
-    buildProjectsEditor();
-    buildImageGrid();
+    // Render Project image upload editors
+    renderProjectImageEditors();
   }
 
-  function setVal(id, value) {
-    const el = document.getElementById(id);
-    if (el) el.value = value || '';
-  }
+  function readInputsToData() {
+    const getVal = (id) => document.getElementById(id)?.value || '';
 
-  function getVal(id) {
-    const el = document.getElementById(id);
-    return el ? el.value : '';
-  }
-
-  // =============================================
-  // COLLECT DATA FROM FORM
-  // =============================================
-  function collectData() {
+    // Hero
     data.hero.label = getVal('edit-hero-label');
     data.hero.greeting = getVal('edit-hero-greeting');
     data.hero.name = getVal('edit-hero-name');
@@ -296,163 +265,98 @@ document.addEventListener('DOMContentLoaded', () => {
     data.hero.desc = getVal('edit-hero-desc');
     data.hero.cta = getVal('edit-hero-cta');
 
+    // About
     data.about.label = getVal('edit-about-label');
     data.about.title = getVal('edit-about-title');
     data.about.p1 = getVal('edit-about-p1');
     data.about.p2 = getVal('edit-about-p2');
 
-    data.info.name = getVal('edit-info-name');
+    // Info
     data.info.age = getVal('edit-info-age');
     data.info.uni = getVal('edit-info-uni');
     data.info.dept = getVal('edit-info-dept');
     data.info.dob = getVal('edit-info-dob');
     data.info.country = getVal('edit-info-country');
-
     data.skills = getVal('edit-skills');
 
+    // Sidebar
     data.sidebar.name = getVal('edit-sidebar-name');
     data.sidebar.subtitle1 = getVal('edit-sidebar-subtitle1');
     data.sidebar.subtitle2 = getVal('edit-sidebar-subtitle2');
 
+    // Contact
     data.contact.intro = getVal('edit-contact-intro');
     data.contact.email = getVal('edit-contact-email');
     data.contact.linkedin = getVal('edit-contact-linkedin');
     data.contact.linkedinText = getVal('edit-contact-linkedin-text');
     data.contact.location = getVal('edit-contact-location');
-    data.footer = getVal('edit-footer');
 
+    // Socials
     data.social.instagram = getVal('edit-social-instagram');
     data.social.facebook = getVal('edit-social-facebook');
     data.social.linkedin = getVal('edit-social-linkedin');
     data.social.github = getVal('edit-social-github');
     data.social.email = getVal('edit-social-email');
 
-    data.typography.headingFont = getVal('edit-font-heading');
-    data.typography.bodyFont = getVal('edit-font-body');
-    data.typography.heroSize = parseFloat(getVal('edit-hero-font-size'));
-    data.typography.heroWeight = parseInt(getVal('edit-hero-font-weight'));
-    data.typography.sectionSize = parseFloat(getVal('edit-section-font-size'));
-    data.typography.bodySize = parseInt(getVal('edit-body-font-size'));
-
+    // Colors
     data.colors.primary = getVal('edit-color-primary');
     data.colors.bright = getVal('edit-color-bright');
     data.colors.deep = getVal('edit-color-deep');
 
-    // Collect portfolio card edits
-    collectPortfolioCards();
-    collectProjectCards();
+    // Typography
+    data.typography.headingFont = getVal('edit-font-heading');
+    data.typography.bodyFont = getVal('edit-font-body');
+    data.typography.heroSize = parseFloat(getVal('edit-hero-font-size')) || 4.5;
   }
 
-  // =============================================
-  // PORTFOLIO CARD EDITORS
-  // =============================================
-  function buildPortfolioEditor() {
-    const container = document.getElementById('portfolioCardsEditor');
-    container.innerHTML = '';
-    data.portfolio.forEach((card, i) => {
-      container.innerHTML += buildCardEditor(card, i, 'pf');
-    });
+  function updateColorLabel(colorId, labelId) {
+    const colorEl = document.getElementById(colorId);
+    const labelEl = document.getElementById(labelId);
+    if (colorEl && labelEl) {
+      labelEl.textContent = colorEl.value.toUpperCase();
+    }
   }
 
-  function buildProjectsEditor() {
-    const container = document.getElementById('projectsCardsEditor');
-    container.innerHTML = '';
-    data.projects.forEach((card, i) => {
-      container.innerHTML += buildCardEditor(card, i, 'pr');
-    });
-  }
+  // Dynamic rendering of project cards upload editors
+  function renderProjectImageEditors() {
+    const container = document.getElementById('projectImagesContainer');
+    if (!container) return;
 
-  function buildCardEditor(card, index, prefix) {
-    return `
-      <div class="project-editor-card">
-        <div class="pec-header">
-          <span class="dash-badge">#${index + 1}</span>
-          <strong>${card.title}</strong>
-        </div>
-        <div class="form-row">
-          <label>Title</label>
-          <input type="text" class="dash-input" id="${prefix}-title-${index}" value="${escHTML(card.title)}" />
-        </div>
-        <div class="form-row">
-          <label>Description</label>
-          <textarea class="dash-textarea" id="${prefix}-desc-${index}" rows="2">${escHTML(card.desc)}</textarea>
-        </div>
-        <div class="form-row">
-          <label>Tags (comma separated)</label>
-          <input type="text" class="dash-input" id="${prefix}-tags-${index}" value="${escHTML(card.tags)}" />
-        </div>
-        ${card.category ? `<div class="form-row">
-          <label>Category</label>
-          <select class="dash-select" id="${prefix}-cat-${index}">
-            <option value="academic" ${card.category === 'academic' ? 'selected' : ''}>Academic</option>
-            <option value="professional" ${card.category === 'professional' ? 'selected' : ''}>Professional</option>
-            <option value="hobby" ${card.category === 'hobby' ? 'selected' : ''}>Hobby</option>
-          </select>
-        </div>` : ''}
-      </div>
-    `;
-  }
+    const cardsDef = [
+      { key: 'gis-project', label: 'GIS Land Use Analysis' },
+      { key: 'urban-planning', label: 'Urban Master Plan' },
+      { key: 'remote-sensing', label: 'Remote Sensing Detection' },
+      { key: 'research-thesis', label: 'Thesis Project' },
+      { key: 'photography', label: 'Photography Gallery' },
+      { key: 'tech-exploration', label: 'Tech Exploration' }
+    ];
 
-  function collectPortfolioCards() {
-    data.portfolio.forEach((card, i) => {
-      card.title = getVal(`pf-title-${i}`) || card.title;
-      card.desc = getVal(`pf-desc-${i}`) || card.desc;
-      card.tags = getVal(`pf-tags-${i}`) || card.tags;
-      const catEl = document.getElementById(`pf-cat-${i}`);
-      if (catEl) card.category = catEl.value;
-    });
-  }
+    container.innerHTML = '<h4>Project Images</h4>';
 
-  function collectProjectCards() {
-    data.projects.forEach((card, i) => {
-      card.title = getVal(`pr-title-${i}`) || card.title;
-      card.desc = getVal(`pr-desc-${i}`) || card.desc;
-      card.tags = getVal(`pr-tags-${i}`) || card.tags;
-    });
-  }
-
-  function escHTML(str) {
-    const div = document.createElement('div');
-    div.textContent = str || '';
-    return div.innerHTML;
-  }
-
-  // =============================================
-  // IMAGE GRID
-  // =============================================
-  const imageKeys = [
-    { key: 'gis-project', label: 'GIS Project', src: 'assets/images/gis-project.png' },
-    { key: 'urban-planning', label: 'Urban Planning', src: 'assets/images/urban-planning.png' },
-    { key: 'remote-sensing', label: 'Remote Sensing', src: 'assets/images/remote-sensing.png' },
-    { key: 'research-thesis', label: 'Research Thesis', src: 'assets/images/research-thesis.png' },
-    { key: 'photography', label: 'Photography', src: 'assets/images/photography.png' },
-    { key: 'tech-exploration', label: 'Tech Exploration', src: 'assets/images/tech-exploration.png' }
-  ];
-
-  function buildImageGrid() {
-    const grid = document.getElementById('imageGrid');
-    grid.innerHTML = '';
-    imageKeys.forEach(img => {
-      const savedSrc = data.images[img.key] || img.src;
-      grid.innerHTML += `
-        <div class="image-upload-row">
-          <div class="image-preview"><img src="${savedSrc}" alt="${img.label}" id="img-preview-${img.key}" /></div>
-          <div class="image-upload-info">
-            <strong>${img.label}</strong>
-            <div class="image-upload-zone small" data-target="${img.key}">
-              <i data-lucide="upload-cloud" width="20" height="20"></i>
-              <p>Upload</p>
-              <input type="file" accept="image/*" class="image-file-input" data-key="${img.key}" />
+    cardsDef.forEach(card => {
+      const savedSrc = data.images[card.key] || `assets/images/${card.key}.png`;
+      const cardHtml = `
+        <div class="image-card-editor">
+          <div class="image-card-title">${card.label}</div>
+          <div class="image-upload-row">
+            <div class="image-preview" id="preview-${card.key}"><img src="${savedSrc}" alt="${card.label}" /></div>
+            <div class="image-upload-zone" data-target="${card.key}">
+              <i data-lucide="upload-cloud"></i>
+              <p>Upload Card Image</p>
+              <input type="file" accept="image/*" class="image-file-input" data-key="${card.key}" />
             </div>
           </div>
         </div>
       `;
+      container.insertAdjacentHTML('beforeend', cardHtml);
     });
+
     if (window.lucide) lucide.createIcons();
-    attachImageHandlers();
+    attachImageFileListeners();
   }
 
-  function attachImageHandlers() {
+  // File picker handlers
+  function attachImageFileListeners() {
     document.querySelectorAll('.image-file-input').forEach(input => {
       input.addEventListener('change', (e) => {
         const file = e.target.files[0];
@@ -463,118 +367,120 @@ document.addEventListener('DOMContentLoaded', () => {
           const dataUrl = ev.target.result;
           data.images[key] = dataUrl;
 
-          // Update preview in dashboard
-          if (key === 'profile') {
-            const prev = document.querySelector('#preview-profile img');
-            if (prev) prev.src = dataUrl;
-          } else {
-            const prev = document.getElementById(`img-preview-${key}`);
-            if (prev) prev.src = dataUrl;
-          }
-          showToast(`${key} image updated!`, 'success');
+          // Update UI preview
+          const previewImg = document.querySelector(`#preview-${key} img`);
+          if (previewImg) previewImg.src = dataUrl;
+          
+          showToast(`${key.replace('-', ' ')} image staged!`, 'info');
         };
         reader.readAsDataURL(file);
       });
     });
+  }
 
-    // Drag & drop
-    document.querySelectorAll('.image-upload-zone').forEach(zone => {
-      zone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        zone.classList.add('dragover');
-      });
-      zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
-      zone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        zone.classList.remove('dragover');
-        const file = e.dataTransfer.files[0];
-        if (file && file.type.startsWith('image/')) {
-          const input = zone.querySelector('.image-file-input');
-          const dt = new DataTransfer();
-          dt.items.add(file);
-          input.files = dt.files;
-          input.dispatchEvent(new Event('change'));
-        }
-      });
-      zone.addEventListener('click', (e) => {
-        if (e.target.closest('.image-file-input')) return;
-        zone.querySelector('.image-file-input').click();
-      });
+  // =============================================
+  // INTERACTIVE EDIT DRAWER CONTROLS
+  // =============================================
+  function openDrawer(activeTab = 'hero') {
+    editDrawer.classList.add('open');
+    switchTab(activeTab);
+  }
+
+  function closeDrawer() {
+    editDrawer.classList.remove('open');
+  }
+
+  function switchTab(tabId) {
+    drawerTabs.forEach(btn => {
+      if (btn.getAttribute('data-tab') === tabId) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
     });
+
+    tabPanels.forEach(panel => {
+      if (panel.id === `tab-${tabId}`) {
+        panel.classList.add('active');
+      } else {
+        panel.classList.remove('active');
+      }
+    });
+
+    drawerTitle.textContent = `Edit ${tabId.charAt(0).toUpperCase() + tabId.slice(1)}`;
   }
 
-  // =============================================
-  // TYPOGRAPHY PREVIEW
-  // =============================================
-  function updateTypographyPreview() {
-    const preview = document.getElementById('typo-preview-heading');
-    if (preview) {
-      preview.style.fontFamily = getVal('edit-font-heading');
-      preview.style.fontSize = getVal('edit-hero-font-size') + 'rem';
-      preview.style.fontWeight = getVal('edit-hero-font-weight');
-    }
-  }
-
-  function updateRangeDisplay(rangeId, displayId, unit) {
-    const range = document.getElementById(rangeId);
-    const display = document.getElementById(displayId);
-    if (range && display) {
-      display.textContent = range.value + unit;
-    }
-  }
-
-  // Range sliders live update
-  ['edit-hero-font-size', 'edit-section-font-size', 'edit-body-font-size'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener('input', () => {
-        const unit = id.includes('body') ? 'px' : 'rem';
-        updateRangeDisplay(id, 'val-' + id.replace('edit-', ''), unit);
-        updateTypographyPreview();
-      });
-    }
+  // Events for Tab buttons
+  drawerTabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      switchTab(btn.getAttribute('data-tab'));
+    });
   });
 
-  // Font & weight selectors live update preview
-  ['edit-font-heading', 'edit-hero-font-weight'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('change', updateTypographyPreview);
-  });
+  // Events to open drawer from left sidebar items
+  document.getElementById('nav-open-hero').addEventListener('click', (e) => { e.preventDefault(); openDrawer('hero'); });
+  document.getElementById('nav-open-about').addEventListener('click', (e) => { e.preventDefault(); openDrawer('about'); });
+  document.getElementById('nav-open-portfolio').addEventListener('click', (e) => { e.preventDefault(); openDrawer('portfolio'); });
+  document.getElementById('nav-open-socials').addEventListener('click', (e) => { e.preventDefault(); openDrawer('socials'); });
+  document.getElementById('nav-open-design').addEventListener('click', (e) => { e.preventDefault(); openDrawer('design'); });
 
-  // Color pickers hex display
+  // Events to open drawer from middle dashboard mockup cards
+  document.getElementById('card-hero-trigger').addEventListener('click', () => openDrawer('hero'));
+  document.getElementById('card-about-trigger').addEventListener('click', () => openDrawer('about'));
+  document.getElementById('card-portfolio-trigger').addEventListener('click', () => openDrawer('portfolio'));
+  document.getElementById('btn-edit-trigger-colors').addEventListener('click', () => openDrawer('design'));
+
+  btnDrawerClose.addEventListener('click', closeDrawer);
+
+  // Color picker change indicator lines
   ['edit-color-primary', 'edit-color-bright', 'edit-color-deep'].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
       el.addEventListener('input', () => {
-        const hexEl = document.getElementById('hex-' + id.replace('edit-', ''));
-        if (hexEl) hexEl.textContent = el.value;
+        const hexId = id.replace('edit-', 'hex-');
+        updateColorLabel(id, hexId);
       });
     }
   });
 
-  // =============================================
-  // SAVE BUTTON
-  // =============================================
-  document.getElementById('btnSaveAll').addEventListener('click', () => {
-    collectData();
+  // Slider change indicator lines
+  const fontSlider = document.getElementById('edit-hero-font-size');
+  if (fontSlider) {
+    fontSlider.addEventListener('input', () => {
+      const valSpan = document.getElementById('val-hero-font-size');
+      if (valSpan) valSpan.textContent = `${fontSlider.value}rem`;
+    });
+  }
+
+  // Save changes
+  btnDrawerSave.addEventListener('click', () => {
+    readInputsToData();
     saveData(data);
-    showToast('All changes saved! Refresh your portfolio to see updates.', 'success');
+    closeDrawer();
   });
 
-  // =============================================
-  // RESET BUTTON
-  // =============================================
-  document.getElementById('btnResetAll').addEventListener('click', () => {
-    if (confirm('Are you sure? This will reset ALL content to defaults and cannot be undone.')) {
-      localStorage.removeItem(STORAGE_KEY);
+  btnDrawerReset.addEventListener('click', () => {
+    bindDataToInputs();
+    closeDrawer();
+    showToast('Changes discarded.', 'info');
+  });
+
+  // Sync manually
+  btnSyncGithub.addEventListener('click', () => {
+    readInputsToData();
+    saveData(data);
+  });
+
+  // Reset to default settings
+  btnResetData.addEventListener('click', () => {
+    if (confirm("Are you sure you want to reset all portfolio content to original default settings? This will overwrite your saved configuration.")) {
       data = getDefaults();
-      populateFields();
-      showToast('All data reset to defaults.', 'success');
+      saveData(data);
+      bindDataToInputs();
+      showToast('Reset all data to defaults!', 'success');
     }
   });
 
-  // =============================================
-  // INIT
-  // =============================================
-  populateFields();
+  // Startup Load
+  loadData();
 });

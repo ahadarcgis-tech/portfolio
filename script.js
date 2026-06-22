@@ -11,11 +11,24 @@ document.addEventListener('DOMContentLoaded', () => {
   // =============================================
   // LOAD DASHBOARD CMS DATA
   // =============================================
-  (function loadDashboardData() {
+  (async function loadDashboardData() {
     try {
-      const stored = localStorage.getItem('portfolio_dashboard_data');
-      if (!stored) return;
-      const d = JSON.parse(stored);
+      let d = null;
+      try {
+        const res = await fetch('portfolio_data.json');
+        if (res.ok) {
+          d = await res.json();
+          localStorage.setItem('portfolio_dashboard_data', JSON.stringify(d));
+        }
+      } catch (err) {
+        console.log("Fetch failed, falling back to localStorage:", err);
+      }
+
+      if (!d) {
+        const stored = localStorage.getItem('portfolio_dashboard_data');
+        if (!stored) return;
+        d = JSON.parse(stored);
+      }
 
       // --- Helper ---
       function setText(selector, text) {

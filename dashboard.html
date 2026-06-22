@@ -3,392 +3,627 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard — Abdul Ahad Khan Portfolio</title>
+  <title>CMS Dashboard — Abdul Ahad Khan Portfolio</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="stylesheet" href="dashboard.css" />
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
 
-  <!-- ============ LOGIN OVERLAY ============ -->
-  <div class="login-overlay" id="loginOverlay">
-    <div class="login-card">
-      <div class="login-icon">🔐</div>
-      <h2>Admin Dashboard</h2>
-      <p>Enter your password to continue</p>
-      <form id="loginForm">
-        <input type="password" id="loginPassword" class="dash-input" placeholder="Enter password" autofocus />
-        <button type="submit" class="dash-btn-primary" style="width:100%;margin-top:0.75rem;">Unlock Dashboard</button>
-      </form>
-      <p class="login-hint">Default: <code>admin123</code></p>
-    </div>
-  </div>
-
   <!-- ============ TOAST ============ -->
   <div class="toast" id="toast"></div>
 
-  <!-- ============ SIDEBAR ============ -->
-  <aside class="dashboard-sidebar" id="dashSidebar">
-    <div class="dash-sidebar-header">
-      <span class="dash-logo">🎛️</span>
-      <h3>Portfolio CMS</h3>
-    </div>
-    <nav class="dash-nav">
-      <a href="#" class="dash-nav-link active" data-panel="hero"><i data-lucide="home" width="18" height="18"></i> Hero Section</a>
-      <a href="#" class="dash-nav-link" data-panel="about"><i data-lucide="user" width="18" height="18"></i> About Section</a>
-      <a href="#" class="dash-nav-link" data-panel="sidebar-edit"><i data-lucide="layout" width="18" height="18"></i> Sidebar</a>
-      <a href="#" class="dash-nav-link" data-panel="portfolio"><i data-lucide="briefcase" width="18" height="18"></i> Portfolio Cards</a>
-      <a href="#" class="dash-nav-link" data-panel="projects"><i data-lucide="folder" width="18" height="18"></i> Projects</a>
-      <a href="#" class="dash-nav-link" data-panel="contact"><i data-lucide="mail" width="18" height="18"></i> Contact</a>
-      <a href="#" class="dash-nav-link" data-panel="typography"><i data-lucide="type" width="18" height="18"></i> Typography</a>
-      <a href="#" class="dash-nav-link" data-panel="images"><i data-lucide="image" width="18" height="18"></i> Images</a>
-      <a href="#" class="dash-nav-link" data-panel="social"><i data-lucide="share-2" width="18" height="18"></i> Social Links</a>
-      <a href="#" class="dash-nav-link" data-panel="colors"><i data-lucide="palette" width="18" height="18"></i> Colors</a>
-    </nav>
-    <div class="dash-sidebar-footer">
-      <a href="index.html" target="_blank" class="dash-btn-secondary" style="width:100%;text-align:center;">
-        <i data-lucide="external-link" width="14" height="14"></i> View Live Site
-      </a>
-    </div>
-  </aside>
+  <!-- ============ MAIN CONTAINER ============ -->
+  <div class="dashboard-container">
+    
+    <!-- ============================================= -->
+    <!-- 1. LEFT SIDEBAR                               -->
+    <!-- ============================================= -->
+    <aside class="sidebar-left">
+      <!-- User Profile Header -->
+      <div class="profile-header">
+        <div class="profile-avatar-wrapper">
+          <img src="assets/images/profile.png?v=2" alt="Abdul Ahad Khan" class="profile-avatar" />
+        </div>
+        <div class="profile-info">
+          <h4 class="profile-name">Abdul Ahad Khan</h4>
+          <span class="profile-role">Administrator</span>
+        </div>
+      </div>
 
-  <!-- ============ MOBILE HAMBURGER ============ -->
-  <button class="dash-hamburger" id="dashHamburger">
-    <span></span><span></span><span></span>
-  </button>
+      <!-- Search Bar -->
+      <div class="search-box">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" placeholder="Search..." disabled />
+        <span class="search-kbd">⌘K</span>
+      </div>
 
-  <!-- ============ MAIN CONTENT ============ -->
-  <main class="dashboard-main" id="dashMain">
+      <!-- Nav Sections -->
+      <nav class="sidebar-nav">
+        <div class="nav-category">Dashboards</div>
+        <a href="#" class="nav-link active" data-panel="overview">
+          <i data-lucide="layout-grid"></i> Overview
+        </a>
+        <a href="#" class="nav-link" id="nav-open-hero" data-tab="hero">
+          <i data-lucide="home"></i> Hero Settings
+        </a>
+        <a href="#" class="nav-link" id="nav-open-about" data-tab="about">
+          <i data-lucide="user"></i> About Settings
+        </a>
+        <a href="#" class="nav-link" id="nav-open-portfolio" data-tab="portfolio">
+          <i data-lucide="briefcase"></i> Portfolio Cards
+        </a>
 
-    <!-- TOPBAR -->
-    <div class="dashboard-topbar">
-      <h1 id="panelTitle">Hero Section</h1>
-      <div class="topbar-actions">
-        <button class="dash-btn-danger" id="btnResetAll" title="Reset all changes">
-          <i data-lucide="rotate-ccw" width="14" height="14"></i> Reset All
-        </button>
-        <button class="dash-btn-primary" id="btnSaveAll">
-          <i data-lucide="save" width="14" height="14"></i> Save Changes
-        </button>
-      </div>
-    </div>
+        <div class="nav-category">Settings</div>
+        <a href="#" class="nav-link" id="nav-open-socials" data-tab="socials">
+          <i data-lucide="share-2"></i> Social Links
+        </a>
+        <a href="#" class="nav-link" id="nav-open-design" data-tab="design">
+          <i data-lucide="palette"></i> Design & Colors
+        </a>
+        <a href="index.html" target="_blank" class="nav-link-external">
+          <i data-lucide="external-link"></i> View Live Site
+        </a>
+      </nav>
 
-    <!-- ======== HERO PANEL ======== -->
-    <div class="dash-panel active" id="panel-hero">
-      <div class="dash-card">
-        <div class="dash-card-header"><h3>Hero Content</h3></div>
-        <div class="dash-card-body">
-          <div class="form-row">
-            <label>Welcome Label</label>
-            <input type="text" class="dash-input" id="edit-hero-label" data-target=".hero-label" placeholder="Welcome to my portfolio" />
-          </div>
-          <div class="form-row">
-            <label>Greeting Line</label>
-            <input type="text" class="dash-input" id="edit-hero-greeting" placeholder="Hello, I'm" />
-          </div>
-          <div class="form-row">
-            <label>Name (Highlighted)</label>
-            <input type="text" class="dash-input" id="edit-hero-name" placeholder="Abdul Ahad Khan" />
-          </div>
-          <div class="form-row">
-            <label>Subtitle</label>
-            <input type="text" class="dash-input" id="edit-hero-subtitle" placeholder="Urban & Regional Planning Student | GIS Enthusiast" />
-          </div>
-          <div class="form-row">
-            <label>Description</label>
-            <textarea class="dash-textarea" id="edit-hero-desc" rows="3" placeholder="Your hero description..."></textarea>
-          </div>
-          <div class="form-row">
-            <label>CTA Button Text</label>
-            <input type="text" class="dash-input" id="edit-hero-cta" placeholder="Explore My Portfolio" />
-          </div>
+      <!-- Bottom Logo -->
+      <div class="sidebar-footer">
+        <div class="footer-logo">
+          <span class="logo-icon">🍀</span> DWisON
         </div>
       </div>
-    </div>
+    </aside>
 
-    <!-- ======== ABOUT PANEL ======== -->
-    <div class="dash-panel" id="panel-about">
-      <div class="dash-card">
-        <div class="dash-card-header"><h3>About — Text</h3></div>
-        <div class="dash-card-body">
-          <div class="form-row">
-            <label>Section Label</label>
-            <input type="text" class="dash-input" id="edit-about-label" placeholder="About Me" />
-          </div>
-          <div class="form-row">
-            <label>Section Title</label>
-            <input type="text" class="dash-input" id="edit-about-title" placeholder="Who I Am" />
-          </div>
-          <div class="form-row">
-            <label>Paragraph 1</label>
-            <textarea class="dash-textarea" id="edit-about-p1" rows="4" placeholder="First paragraph..."></textarea>
-          </div>
-          <div class="form-row">
-            <label>Paragraph 2</label>
-            <textarea class="dash-textarea" id="edit-about-p2" rows="4" placeholder="Second paragraph..."></textarea>
-          </div>
+    <!-- ============================================= -->
+    <!-- 2. MIDDLE CONTENT AREA                        -->
+    <!-- ============================================= -->
+    <main class="content-middle">
+      <!-- Top Utility Bar -->
+      <header class="topbar">
+        <div class="breadcrumbs">
+          <span class="breadcrumb-item">Dashboards</span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item active">Overview</span>
         </div>
-      </div>
-      <div class="dash-card">
-        <div class="dash-card-header"><h3>About — Info Cards</h3></div>
-        <div class="dash-card-body">
-          <div class="form-row-grid">
-            <div class="form-row"><label>Full Name</label><input type="text" class="dash-input" id="edit-info-name" /></div>
-            <div class="form-row"><label>Age</label><input type="text" class="dash-input" id="edit-info-age" /></div>
-            <div class="form-row"><label>University</label><input type="text" class="dash-input" id="edit-info-uni" /></div>
-            <div class="form-row"><label>Department</label><input type="text" class="dash-input" id="edit-info-dept" /></div>
-            <div class="form-row"><label>Date of Birth</label><input type="text" class="dash-input" id="edit-info-dob" /></div>
-            <div class="form-row"><label>Country</label><input type="text" class="dash-input" id="edit-info-country" /></div>
-          </div>
+        <div class="topbar-actions">
+          <button class="topbar-btn" id="btnSyncGithub" title="Push changes to GitHub">
+            <i data-lucide="github"></i> Sync
+          </button>
+          <button class="topbar-btn" id="btnResetData" title="Reset to Defaults">
+            <i data-lucide="rotate-ccw"></i> Reset
+          </button>
+          <button class="topbar-btn" title="Toggle theme">
+            <i data-lucide="sun"></i>
+          </button>
+          <button class="topbar-btn" title="Notifications">
+            <i data-lucide="bell"></i>
+          </button>
+          <button class="topbar-btn" title="Language">
+            <i data-lucide="globe"></i>
+          </button>
         </div>
-      </div>
-      <div class="dash-card">
-        <div class="dash-card-header"><h3>Skills &amp; Tools</h3></div>
-        <div class="dash-card-body">
-          <div class="form-row">
-            <label>Skills (comma separated)</label>
-            <textarea class="dash-textarea" id="edit-skills" rows="2" placeholder="GIS, ArcGIS, QGIS, Remote Sensing..."></textarea>
-          </div>
-        </div>
-      </div>
-    </div>
+      </header>
 
-    <!-- ======== SIDEBAR PANEL ======== -->
-    <div class="dash-panel" id="panel-sidebar-edit">
-      <div class="dash-card">
-        <div class="dash-card-header"><h3>Sidebar Content</h3></div>
-        <div class="dash-card-body">
-          <div class="form-row">
-            <label>Display Name</label>
-            <input type="text" class="dash-input" id="edit-sidebar-name" placeholder="Abdul Ahad Khan" />
-          </div>
-          <div class="form-row">
-            <label>Subtitle (Line 1)</label>
-            <input type="text" class="dash-input" id="edit-sidebar-subtitle1" placeholder="Urban & Regional Planning Student" />
-          </div>
-          <div class="form-row">
-            <label>Subtitle (Line 2)</label>
-            <input type="text" class="dash-input" id="edit-sidebar-subtitle2" placeholder="GIS Enthusiast | Researcher" />
-          </div>
-        </div>
+      <!-- Dashboard Title -->
+      <div class="dashboard-title-row">
+        <h2 class="middle-title">Overview</h2>
+        <span class="time-filter">Today <i data-lucide="chevron-down"></i></span>
       </div>
-    </div>
 
-    <!-- ======== PORTFOLIO PANEL ======== -->
-    <div class="dash-panel" id="panel-portfolio">
-      <div class="dash-card">
-        <div class="dash-card-header">
-          <h3>Portfolio Cards</h3>
-          <span class="dash-badge">6 Cards</span>
+      <!-- Stats Grid (Row 1) -->
+      <div class="stats-grid">
+        <!-- Card 1 -->
+        <div class="stat-card" id="card-hero-trigger">
+          <span class="stat-label">Net revenue</span>
+          <div class="stat-value">$3,131,021</div>
+          <div class="stat-trend trend-up">
+            <i data-lucide="trending-up"></i> 0.4% vs last month
+          </div>
         </div>
-        <div class="dash-card-body" id="portfolioCardsEditor">
-          <!-- Dynamically generated -->
+        <!-- Card 2 -->
+        <div class="stat-card" id="card-about-trigger">
+          <span class="stat-label">ARR</span>
+          <div class="stat-value">$1,511,121</div>
+          <div class="stat-trend trend-up">
+            <i data-lucide="trending-up"></i> 32% vs last quarter
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="stat-card">
+          <span class="stat-label">Quarterly revenue goal</span>
+          <div class="stat-gauge-row">
+            <div class="stat-value">71%</div>
+            <!-- SVG Half Gauge -->
+            <svg class="gauge-svg" width="60" height="30" viewBox="0 0 60 30">
+              <path d="M 5,28 A 23,23 0 0,1 55,28" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6" stroke-linecap="round"></path>
+              <path d="M 5,28 A 23,23 0 0,1 42,10" fill="none" stroke="var(--lime-green)" stroke-width="6" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <span class="stat-goal">Goal: $1.1M</span>
+        </div>
+        <!-- Card 4 -->
+        <div class="stat-card" id="card-portfolio-trigger">
+          <span class="stat-label">New orders</span>
+          <div class="stat-value">18,221</div>
+          <div class="stat-trend trend-up">
+            <i data-lucide="trending-up"></i> 11% vs last quarter
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- ======== PROJECTS PANEL ======== -->
-    <div class="dash-panel" id="panel-projects">
-      <div class="dash-card">
-        <div class="dash-card-header">
-          <h3>Ongoing Projects</h3>
-          <span class="dash-badge">2 Projects</span>
+      <!-- Charts & Visuals (Row 2) -->
+      <div class="visuals-grid">
+        <!-- Sales Overview Donut -->
+        <div class="visual-card sales-overview">
+          <h3 class="card-title">Sales Overview</h3>
+          <div class="chart-content">
+            <div class="donut-chart-wrapper">
+              <svg class="donut-svg" width="140" height="140" viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3"></circle>
+                <!-- Green Segment -->
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--lime-green)" stroke-width="3" stroke-dasharray="60 40" stroke-dashoffset="25"></circle>
+                <!-- Gold Segment -->
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#eab308" stroke-width="3" stroke-dasharray="25 75" stroke-dashoffset="65"></circle>
+              </svg>
+              <div class="donut-center">
+                <span class="donut-value">102k</span>
+                <span class="donut-label">Weekly Visits</span>
+              </div>
+            </div>
+            <!-- Donut Legend -->
+            <div class="chart-legend">
+              <div class="legend-item"><span class="dot elec"></span> Electronic <span class="val">$55,640</span></div>
+              <div class="legend-item"><span class="dot furn"></span> Furniture <span class="val">$11,420</span></div>
+              <div class="legend-item"><span class="dot cloth"></span> Clothes <span class="val">$1,840</span></div>
+              <div class="legend-item"><span class="dot shoes"></span> Shoes <span class="val">$2,120</span></div>
+            </div>
+          </div>
         </div>
-        <div class="dash-card-body" id="projectsCardsEditor">
-          <!-- Dynamically generated -->
-        </div>
-      </div>
-    </div>
 
-    <!-- ======== CONTACT PANEL ======== -->
-    <div class="dash-panel" id="panel-contact">
-      <div class="dash-card">
-        <div class="dash-card-header"><h3>Contact Information</h3></div>
-        <div class="dash-card-body">
-          <div class="form-row">
-            <label>Contact Intro Text</label>
-            <textarea class="dash-textarea" id="edit-contact-intro" rows="2"></textarea>
+        <!-- Small Stats & Wave Chart -->
+        <div class="visual-subgrid">
+          <div class="mini-stats-row">
+            <div class="mini-stat-card">
+              <span class="mini-label">New customers</span>
+              <div class="mini-value">862 <span class="trend-down">-8%</span></div>
+              <span class="mini-subtext">Last Week</span>
+            </div>
+            <div class="mini-stat-card">
+              <span class="mini-label">Total profit</span>
+              <div class="mini-value">$25.6k <span class="trend-up">+42%</span></div>
+              <span class="mini-subtext">Weekly Profit</span>
+            </div>
           </div>
-          <div class="form-row">
-            <label>Email Address</label>
-            <input type="email" class="dash-input" id="edit-contact-email" />
-          </div>
-          <div class="form-row">
-            <label>LinkedIn URL</label>
-            <input type="url" class="dash-input" id="edit-contact-linkedin" />
-          </div>
-          <div class="form-row">
-            <label>LinkedIn Display Text</label>
-            <input type="text" class="dash-input" id="edit-contact-linkedin-text" />
-          </div>
-          <div class="form-row">
-            <label>Location</label>
-            <input type="text" class="dash-input" id="edit-contact-location" />
-          </div>
-        </div>
-      </div>
-      <div class="dash-card">
-        <div class="dash-card-header"><h3>Footer</h3></div>
-        <div class="dash-card-body">
-          <div class="form-row">
-            <label>Footer Text</label>
-            <input type="text" class="dash-input" id="edit-footer" placeholder="© 2025 Abdul Ahad Khan..." />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ======== TYPOGRAPHY PANEL ======== -->
-    <div class="dash-panel" id="panel-typography">
-      <div class="dash-card">
-        <div class="dash-card-header"><h3>Heading Typography</h3></div>
-        <div class="dash-card-body">
-          <div class="form-row">
-            <label>Heading Font Family</label>
-            <select class="dash-select" id="edit-font-heading">
-              <option value="'Sora', sans-serif">Sora (Default)</option>
-              <option value="'Outfit', sans-serif">Outfit</option>
-              <option value="'Inter', sans-serif">Inter</option>
-              <option value="'Poppins', sans-serif">Poppins</option>
-              <option value="'Montserrat', sans-serif">Montserrat</option>
-              <option value="'Playfair Display', serif">Playfair Display</option>
-              <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
-              <option value="'DM Sans', sans-serif">DM Sans</option>
-            </select>
-          </div>
-          <div class="form-row">
-            <label>Hero Title Size (rem)</label>
-            <input type="range" class="dash-range" id="edit-hero-font-size" min="2" max="7" step="0.1" value="4.5" />
-            <span class="range-value" id="val-hero-font-size">4.5rem</span>
-          </div>
-          <div class="form-row">
-            <label>Hero Title Weight</label>
-            <select class="dash-select" id="edit-hero-font-weight">
-              <option value="600">600 — Semi Bold</option>
-              <option value="700">700 — Bold</option>
-              <option value="800" selected>800 — Extra Bold</option>
-              <option value="900">900 — Black</option>
-            </select>
-          </div>
-          <div class="form-row">
-            <label>Section Title Size (rem)</label>
-            <input type="range" class="dash-range" id="edit-section-font-size" min="1.5" max="5" step="0.1" value="3" />
-            <span class="range-value" id="val-section-font-size">3rem</span>
-          </div>
-          <div class="typography-preview" id="typographyPreview">
-            <span class="typo-label">Preview</span>
-            <h2 id="typo-preview-heading" style="margin:0">Hello, I'm Abdul Ahad Khan</h2>
-          </div>
-        </div>
-      </div>
-      <div class="dash-card">
-        <div class="dash-card-header"><h3>Body Typography</h3></div>
-        <div class="dash-card-body">
-          <div class="form-row">
-            <label>Body Font Family</label>
-            <select class="dash-select" id="edit-font-body">
-              <option value="'Inter', sans-serif" selected>Inter (Default)</option>
-              <option value="'Sora', sans-serif">Sora</option>
-              <option value="'DM Sans', sans-serif">DM Sans</option>
-              <option value="'Nunito', sans-serif">Nunito</option>
-              <option value="'Lato', sans-serif">Lato</option>
-              <option value="'Open Sans', sans-serif">Open Sans</option>
-            </select>
-          </div>
-          <div class="form-row">
-            <label>Base Font Size (px)</label>
-            <input type="range" class="dash-range" id="edit-body-font-size" min="14" max="20" step="1" value="16" />
-            <span class="range-value" id="val-body-font-size">16px</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ======== IMAGES PANEL ======== -->
-    <div class="dash-panel" id="panel-images">
-      <div class="dash-card">
-        <div class="dash-card-header"><h3>Profile Image</h3></div>
-        <div class="dash-card-body">
-          <div class="image-upload-row">
-            <div class="image-preview" id="preview-profile"><img src="assets/images/profile.png?v=2" alt="Profile" /></div>
-            <div class="image-upload-zone" data-target="profile">
-              <i data-lucide="upload-cloud" width="32" height="32"></i>
-              <p>Click or drag to upload</p>
-              <input type="file" accept="image/*" class="image-file-input" data-key="profile" />
+          
+          <!-- Wave Area Chart -->
+          <div class="wave-chart-card">
+            <div class="wave-header">
+              <span class="wave-label">Total Profit</span>
+              <div class="wave-value">$136,755.77</div>
+            </div>
+            <div class="wave-chart-container">
+              <!-- SVG Wave Line -->
+              <svg viewBox="0 0 300 90" class="wave-svg-chart">
+                <defs>
+                  <linearGradient id="waveGlow" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--lime-green)" stop-opacity="0.25"></stop>
+                    <stop offset="100%" stop-color="var(--lime-green)" stop-opacity="0.00"></stop>
+                  </linearGradient>
+                </defs>
+                <path d="M 0,75 Q 40,40 80,60 T 160,30 T 240,45 T 300,15 L 300,90 L 0,90 Z" fill="url(#waveGlow)"></path>
+                <path d="M 0,75 Q 40,40 80,60 T 160,30 T 240,45 T 300,15" fill="none" stroke="var(--lime-green)" stroke-width="2.5" stroke-linecap="round"></path>
+              </svg>
             </div>
           </div>
         </div>
       </div>
-      <div class="dash-card">
-        <div class="dash-card-header"><h3>Project Images</h3></div>
-        <div class="dash-card-body">
-          <div class="image-grid" id="imageGrid">
-            <!-- Dynamically populated -->
+
+      <!-- Customer List & Banner (Row 3) -->
+      <div class="bottom-grid">
+        <!-- Customer list card -->
+        <div class="visual-card customer-list-card">
+          <h3 class="card-title">Customer list</h3>
+          <div class="table-container">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Deals</th>
+                  <th>Total Deal Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="user-row">
+                      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop" class="table-avatar" />
+                      <div>
+                        <div class="user-name">Danny Liu</div>
+                        <div class="user-email">danny@gmail.com</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>1,023</td>
+                  <td class="value-highlight">$37,431</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="user-row">
+                      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop" class="table-avatar" />
+                      <div>
+                        <div class="user-name">Bella Deviant</div>
+                        <div class="user-email">bella@gmail.com</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>963</td>
+                  <td class="value-highlight">$30,423</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="user-row">
+                      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=50&h=50&fit=crop" class="table-avatar" />
+                      <div>
+                        <div class="user-name">Darrell Steward</div>
+                        <div class="user-email">darrell@gmail.com</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>843</td>
+                  <td class="value-highlight">$28,549</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- ======== SOCIAL PANEL ======== -->
-    <div class="dash-panel" id="panel-social">
-      <div class="dash-card">
-        <div class="dash-card-header"><h3>Social Media Links</h3></div>
-        <div class="dash-card-body">
-          <div class="form-row">
-            <label>Instagram URL</label>
-            <input type="url" class="dash-input" id="edit-social-instagram" placeholder="https://instagram.com/yourusername" />
+        <!-- Premium Plan Promo Banner -->
+        <div class="promo-banner-card">
+          <span class="promo-badge">⚡ Premium Plan</span>
+          <div class="promo-price-row">
+            <span class="price-val">$30</span>
+            <span class="price-lbl">Per Month<br/>Per User</span>
           </div>
-          <div class="form-row">
-            <label>Facebook URL</label>
-            <input type="url" class="dash-input" id="edit-social-facebook" placeholder="https://facebook.com/yourusername" />
-          </div>
-          <div class="form-row">
-            <label>LinkedIn URL</label>
-            <input type="url" class="dash-input" id="edit-social-linkedin" placeholder="https://linkedin.com/in/yourusername" />
-          </div>
-          <div class="form-row">
-            <label>GitHub URL</label>
-            <input type="url" class="dash-input" id="edit-social-github" placeholder="https://github.com/yourusername" />
-          </div>
-          <div class="form-row">
-            <label>Email Address</label>
-            <input type="email" class="dash-input" id="edit-social-email" placeholder="your@email.com" />
-          </div>
+          <p class="promo-desc">Improve your workplace, view and analyze portfolio metrics.</p>
+          <button class="promo-btn" id="btn-edit-trigger-colors">Get Started</button>
         </div>
       </div>
-    </div>
+    </main>
 
-    <!-- ======== COLORS PANEL ======== -->
-    <div class="dash-panel" id="panel-colors">
-      <div class="dash-card">
-        <div class="dash-card-header"><h3>Accent Colors</h3></div>
-        <div class="dash-card-body">
-          <div class="form-row">
-            <label>Primary Accent</label>
-            <div class="color-picker-wrapper">
-              <input type="color" class="dash-color" id="edit-color-primary" value="#ff5a1f" />
-              <span class="color-hex" id="hex-color-primary">#ff5a1f</span>
+    <!-- ============================================= -->
+    <!-- 3. RIGHT SIDEBAR                              -->
+    <!-- ============================================= -->
+    <aside class="sidebar-right">
+      <!-- Notifications Feed -->
+      <section class="right-section">
+        <h4 class="section-title-right">Notifications</h4>
+        <div class="feed-list">
+          <div class="feed-item">
+            <span class="feed-icon-box green"><i data-lucide="user-plus"></i></span>
+            <div class="feed-text">
+              <p class="feed-desc"><strong>56 New users</strong> registered.</p>
+              <span class="feed-time">Just now</span>
             </div>
           </div>
-          <div class="form-row">
-            <label>Accent Bright</label>
-            <div class="color-picker-wrapper">
-              <input type="color" class="dash-color" id="edit-color-bright" value="#ff7a3d" />
-              <span class="color-hex" id="hex-color-bright">#ff7a3d</span>
+          <div class="feed-item">
+            <span class="feed-icon-box green"><i data-lucide="shopping-bag"></i></span>
+            <div class="feed-text">
+              <p class="feed-desc"><strong>132 Orders</strong> placed.</p>
+              <span class="feed-time">59 Minutes ago</span>
             </div>
           </div>
-          <div class="form-row">
-            <label>Accent Deep</label>
-            <div class="color-picker-wrapper">
-              <input type="color" class="dash-color" id="edit-color-deep" value="#e8430a" />
-              <span class="color-hex" id="hex-color-deep">#e8430a</span>
+          <div class="feed-item">
+            <span class="feed-icon-box green"><i data-lucide="arrow-down-to-line"></i></span>
+            <div class="feed-text">
+              <p class="feed-desc"><strong>Funds</strong> have been withdrawn.</p>
+              <span class="feed-time">12 Hours ago</span>
+            </div>
+          </div>
+          <div class="feed-item">
+            <span class="feed-icon-box green"><i data-lucide="mail"></i></span>
+            <div class="feed-text">
+              <p class="feed-desc"><strong>5 Unread</strong> messages.</p>
+              <span class="feed-time">Today, 11:59 PM</span>
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- Activities Stream -->
+      <section class="right-section">
+        <h4 class="section-title-right">Activities</h4>
+        <div class="feed-list">
+          <div class="feed-item-small">
+            <span class="bullet-activity green"></span>
+            <div class="feed-text">
+              <p class="feed-desc">Changed the style.</p>
+              <span class="feed-time">Just now</span>
+            </div>
+          </div>
+          <div class="feed-item-small">
+            <span class="bullet-activity green"></span>
+            <div class="feed-text">
+              <p class="feed-desc">177 New products added.</p>
+              <span class="feed-time">47 Minutes ago</span>
+            </div>
+          </div>
+          <div class="feed-item-small">
+            <span class="bullet-activity green"></span>
+            <div class="feed-text">
+              <p class="feed-desc">11 Products archived.</p>
+              <span class="feed-time">1 Days ago</span>
+            </div>
+          </div>
+          <div class="feed-item-small">
+            <span class="bullet-activity green"></span>
+            <div class="feed-text">
+              <p class="feed-desc">Page "Toys" removed.</p>
+              <span class="feed-time">Feb 2, 2024</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contacts List -->
+      <section class="right-section">
+        <h4 class="section-title-right">Contacts of your managers</h4>
+        <div class="contacts-list">
+          <div class="contact-card-right">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop" class="contact-avatar" />
+            <span class="contact-name-right">Daniel Craig</span>
+            <span class="contact-more">•••</span>
+          </div>
+          <div class="contact-card-right">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=50&h=50&fit=crop" class="contact-avatar" />
+            <span class="contact-name-right">Kate Morrison</span>
+            <span class="contact-more">•••</span>
+          </div>
+          <!-- Highlighted Active Call contact -->
+          <div class="contact-card-right active-call">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=50&h=50&fit=crop" class="contact-avatar" />
+            <span class="contact-name-right">Nataniel Donowan</span>
+            <div class="contact-actions-right">
+              <button class="call-btn" title="Message"><i data-lucide="message-square" width="14" height="14"></i></button>
+              <button class="call-btn" title="Call"><i data-lucide="phone" width="14" height="14"></i></button>
+            </div>
+          </div>
+          <div class="contact-card-right">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50&h=50&fit=crop" class="contact-avatar" />
+            <span class="contact-name-right">Elisabeth Wayne</span>
+            <span class="contact-more">•••</span>
+          </div>
+          <div class="contact-card-right">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop" class="contact-avatar" />
+            <span class="contact-name-right">Felicia Raspet</span>
+            <span class="contact-more">•••</span>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+  </div>
+
+  <!-- ============================================= -->
+  <!-- 4. SLIDING EDIT DRAWER (RIGHT PANEL)         -->
+  <!-- ============================================= -->
+  <div class="edit-drawer" id="editDrawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title" id="drawerTitle">Edit Settings</h3>
+      <button class="drawer-close" id="btnDrawerClose" title="Close Drawer">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    
+    <div class="drawer-body">
+      <!-- Tab Indicators -->
+      <div class="drawer-tabs">
+        <button class="drawer-tab active" data-tab="hero">Hero</button>
+        <button class="drawer-tab" data-tab="about">About</button>
+        <button class="drawer-tab" data-tab="portfolio">Portfolio</button>
+        <button class="drawer-tab" data-tab="socials">Socials</button>
+        <button class="drawer-tab" data-tab="design">Design</button>
       </div>
+
+      <!-- Tab Content: Hero -->
+      <div class="tab-panel active" id="tab-hero">
+        <div class="form-row">
+          <label>Welcome Label</label>
+          <input type="text" class="dash-input" id="edit-hero-label" placeholder="Welcome to my portfolio" />
+        </div>
+        <div class="form-row">
+          <label>Greeting Line</label>
+          <input type="text" class="dash-input" id="edit-hero-greeting" placeholder="Hello, I'm" />
+        </div>
+        <div class="form-row">
+          <label>Name</label>
+          <input type="text" class="dash-input" id="edit-hero-name" placeholder="Abdul Ahad Khan" />
+        </div>
+        <div class="form-row">
+          <label>Subtitle</label>
+          <input type="text" class="dash-input" id="edit-hero-subtitle" placeholder="Urban & Regional Planning Student" />
+        </div>
+        <div class="form-row">
+          <label>Description</label>
+          <textarea class="dash-textarea" id="edit-hero-desc" rows="4" placeholder="Your description..."></textarea>
+        </div>
+        <div class="form-row">
+          <label>CTA Button Text</label>
+          <input type="text" class="dash-input" id="edit-hero-cta" placeholder="Explore My Portfolio" />
+        </div>
+      </div>
+
+      <!-- Tab Content: About -->
+      <div class="tab-panel" id="tab-about">
+        <div class="form-row">
+          <label>Section Label</label>
+          <input type="text" class="dash-input" id="edit-about-label" placeholder="About Me" />
+        </div>
+        <div class="form-row">
+          <label>Section Title</label>
+          <input type="text" class="dash-input" id="edit-about-title" placeholder="Who I Am" />
+        </div>
+        <div class="form-row">
+          <label>Biography Paragraph 1</label>
+          <textarea class="dash-textarea" id="edit-about-p1" rows="4" placeholder="First paragraph..."></textarea>
+        </div>
+        <div class="form-row">
+          <label>Biography Paragraph 2</label>
+          <textarea class="dash-textarea" id="edit-about-p2" rows="4" placeholder="Second paragraph..."></textarea>
+        </div>
+        
+        <h4 class="form-subheader">Info Cards</h4>
+        <div class="form-row-grid">
+          <div class="form-row"><label>Age</label><input type="text" class="dash-input" id="edit-info-age" /></div>
+          <div class="form-row"><label>University</label><input type="text" class="dash-input" id="edit-info-uni" /></div>
+          <div class="form-row"><label>Department</label><input type="text" class="dash-input" id="edit-info-dept" /></div>
+          <div class="form-row"><label>DOB</label><input type="text" class="dash-input" id="edit-info-dob" /></div>
+          <div class="form-row"><label>Country</label><input type="text" class="dash-input" id="edit-info-country" /></div>
+        </div>
+
+        <div class="form-row" style="margin-top: 1rem;">
+          <label>Skills &amp; Tools (comma separated)</label>
+          <textarea class="dash-textarea" id="edit-skills" rows="3" placeholder="GIS, QGIS, ArcGIS..."></textarea>
+        </div>
+      </div>
+
+      <!-- Tab Content: Portfolio -->
+      <div class="tab-panel" id="tab-portfolio">
+        <h4 class="form-subheader">Sidebar Details</h4>
+        <div class="form-row">
+          <label>Sidebar Name</label>
+          <input type="text" class="dash-input" id="edit-sidebar-name" />
+        </div>
+        <div class="form-row">
+          <label>Sidebar Subtitle 1</label>
+          <input type="text" class="dash-input" id="edit-sidebar-subtitle1" />
+        </div>
+        <div class="form-row">
+          <label>Sidebar Subtitle 2</label>
+          <input type="text" class="dash-input" id="edit-sidebar-subtitle2" />
+        </div>
+
+        <h4 class="form-subheader" style="margin-top:1.5rem;">Upload Images</h4>
+        <div class="image-upload-row">
+          <div class="image-preview" id="preview-profile"><img src="assets/images/profile.png?v=2" alt="Profile" /></div>
+          <div class="image-upload-zone" data-target="profile">
+            <i data-lucide="upload-cloud"></i>
+            <p>Profile Photo</p>
+            <input type="file" accept="image/*" class="image-file-input" data-key="profile" />
+          </div>
+        </div>
+
+        <div class="image-grid-drawer" id="projectImagesContainer">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Tab Content: Socials -->
+      <div class="tab-panel" id="tab-socials">
+        <div class="form-row">
+          <label>Instagram URL</label>
+          <input type="url" class="dash-input" id="edit-social-instagram" />
+        </div>
+        <div class="form-row">
+          <label>Facebook URL</label>
+          <input type="url" class="dash-input" id="edit-social-facebook" />
+        </div>
+        <div class="form-row">
+          <label>LinkedIn URL</label>
+          <input type="url" class="dash-input" id="edit-social-linkedin" />
+        </div>
+        <div class="form-row">
+          <label>GitHub URL</label>
+          <input type="url" class="dash-input" id="edit-social-github" />
+        </div>
+        <div class="form-row">
+          <label>Email Address</label>
+          <input type="email" class="dash-input" id="edit-social-email" />
+        </div>
+
+        <h4 class="form-subheader" style="margin-top:1.5rem;">Contact Page Specific</h4>
+        <div class="form-row">
+          <label>Contact Intro text</label>
+          <textarea class="dash-textarea" id="edit-contact-intro" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <label>Contact Email Value</label>
+          <input type="email" class="dash-input" id="edit-contact-email" />
+        </div>
+        <div class="form-row">
+          <label>Contact LinkedIn URL</label>
+          <input type="url" class="dash-input" id="edit-contact-linkedin" />
+        </div>
+        <div class="form-row">
+          <label>Contact LinkedIn Text</label>
+          <input type="text" class="dash-input" id="edit-contact-linkedin-text" />
+        </div>
+        <div class="form-row">
+          <label>Contact Location</label>
+          <input type="text" class="dash-input" id="edit-contact-location" />
+        </div>
+      </div>
+
+      <!-- Tab Content: Design & Typography -->
+      <div class="tab-panel" id="tab-design">
+        <h4 class="form-subheader">Accent Colors</h4>
+        <div class="form-row">
+          <label>Primary Orange Accent</label>
+          <div class="color-picker-row">
+            <input type="color" class="dash-color" id="edit-color-primary" value="#ff5a1f" />
+            <span class="color-hex" id="hex-color-primary">#ff5a1f</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Bright Orange Accent</label>
+          <div class="color-picker-row">
+            <input type="color" class="dash-color" id="edit-color-bright" value="#ff7a3d" />
+            <span class="color-hex" id="hex-color-bright">#ff7a3d</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Deep Red-Orange Accent</label>
+          <div class="color-picker-row">
+            <input type="color" class="dash-color" id="edit-color-deep" value="#e8430a" />
+            <span class="color-hex" id="hex-color-deep">#e8430a</span>
+          </div>
+        </div>
+
+        <h4 class="form-subheader" style="margin-top:1.5rem;">Typography</h4>
+        <div class="form-row">
+          <label>Heading Font</label>
+          <select class="dash-select" id="edit-font-heading">
+            <option value="'Sora', sans-serif">Sora (Default)</option>
+            <option value="'Outfit', sans-serif">Outfit</option>
+            <option value="'Inter', sans-serif">Inter</option>
+            <option value="'Poppins', sans-serif">Poppins</option>
+            <option value="'Montserrat', sans-serif">Montserrat</option>
+            <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Body Font</label>
+          <select class="dash-select" id="edit-font-body">
+            <option value="'Inter', sans-serif">Inter (Default)</option>
+            <option value="'Sora', sans-serif">Sora</option>
+            <option value="'DM Sans', sans-serif">DM Sans</option>
+            <option value="'Lato', sans-serif">Lato</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Hero Title Font Size (rem)</label>
+          <input type="range" class="dash-range" id="edit-hero-font-size" min="2" max="6" step="0.1" value="4.5" />
+          <span class="range-val" id="val-hero-font-size">4.5rem</span>
+        </div>
+      </div>
+
     </div>
 
-  </main>
+    <!-- Drawer Footer Actions -->
+    <div class="drawer-footer">
+      <button class="btn-drawer-reset" id="btnDrawerReset">Discard</button>
+      <button class="btn-drawer-save" id="btnDrawerSave">Save & Sync</button>
+    </div>
+  </div>
 
   <script src="dashboard.js"></script>
 </body>

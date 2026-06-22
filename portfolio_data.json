@@ -1,0 +1,67 @@
+{
+  "hero": {
+    "label": "Welcome to my portfolio",
+    "greeting": "Hello, I'm",
+    "name": "Abdul Ahad Khan",
+    "subtitle": "Urban & Regional Planning Student | GIS Enthusiast",
+    "desc": "Passionate about shaping better cities through planning, GIS, and data-driven spatial analysis. I explore urban systems, sustainable development, and technology-powered planning solutions.",
+    "cta": "Explore My Portfolio"
+  },
+  "about": {
+    "label": "About Me",
+    "title": "Who I Am",
+    "p1": "I am currently studying Urban and Regional Planning at Chittagong University of Engineering & Technology (CUET), Bangladesh. My academic and personal interests revolve around GIS, remote sensing, spatial analysis, urban systems, and sustainable development.",
+    "p2": "I enjoy using technology and data to understand real-world planning problems and generate meaningful solutions. My goal is to contribute to creating livable, resilient, and equitable cities through evidence-based urban planning."
+  },
+  "info": {
+    "name": "Abdul Ahad Khan",
+    "age": "23 Years",
+    "uni": "CUET, Bangladesh",
+    "dept": "Urban & Regional Planning",
+    "dob": "January 30, 2003",
+    "country": "Bangladesh 🇧🇩"
+  },
+  "skills": "GIS, ArcGIS, QGIS, Remote Sensing, Spatial Analysis, Urban Planning, Research, Data Analysis, AutoCAD, Python, Adobe Illustrator, Google Earth Engine",
+  "sidebar": {
+    "name": "Abdul Ahad Khan",
+    "subtitle1": "Urban & Regional Planning Student",
+    "subtitle2": "GIS Enthusiast | Researcher"
+  },
+  "contact": {
+    "intro": "I'm always open to new opportunities, collaborations, and conversations about urban planning, GIS, and research. Feel free to reach out!",
+    "email": "abdulahad.khan@example.com",
+    "linkedin": "https://linkedin.com/in/abdulahadkhan",
+    "linkedinText": "linkedin.com/in/abdulahadkhan",
+    "location": "Bangladesh 🇧🇩"
+  },
+  "footer": "© 2025 Abdul Ahad Khan. Designed with ♥ — All rights reserved.",
+  "social": {
+    "instagram": "https://instagram.com",
+    "facebook": "https://facebook.com",
+    "linkedin": "https://linkedin.com",
+    "github": "https://github.com",
+    "email": "abdulahad.khan@example.com"
+  },
+  "typography": {
+    "headingFont": "'Sora', sans-serif",
+    "bodyFont": "'Inter', sans-serif",
+    "heroSize": 4.5,
+    "heroWeight": 800,
+    "sectionSize": 3,
+    "bodySize": 16
+  },
+  "colors": {
+    "primary": "#ff5a1f",
+    "bright": "#ff7a3d",
+    "deep": "#e8430a"
+  },
+  "images": {
+    "profile": "",
+    "gis-project": "",
+    "urban-planning": "",
+    "remote-sensing": "",
+    "research-thesis": "",
+    "photography": "",
+    "tech-exploration": ""
+  }
+}
