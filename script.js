@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // --- Images ---
       if (d.images) {
-        if (d.images.profile) {
+        if (d.images.profile && d.images.profile.startsWith('data:image')) {
           const profImg = document.querySelector('.profile-image');
           if (profImg) profImg.src = d.images.profile;
         }
@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
           'tech-exploration': '#project-tech img'
         };
         Object.entries(imgMap).forEach(([key, selectors]) => {
-          if (d.images[key]) {
+          if (d.images[key] && d.images[key].startsWith('data:image')) {
             document.querySelectorAll(selectors).forEach(img => {
               img.src = d.images[key];
             });
